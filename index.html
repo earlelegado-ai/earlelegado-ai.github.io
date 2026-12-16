@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earlmon R. Elegado III — Forward Deployed Engineer · AI Product Builder</title>
+<meta name="description" content="ICT Manager and hands-on systems architect. 14 production systems shipped end-to-end — Go, TypeScript, Python, Firebase. Open to Forward Deployed Engineer and AI Product Manager roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('ere-portfolio-theme');
+    if(t==='light') document.documentElement.setAttribute('data-theme','light');
+  }catch(e){}
+})();
+</script>
+<style>
+@property --acct-ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root{
+  /* ── CIS Portal Dark Graphite & Brushed Copper Metal Theme ── */
+  --bg:#030712;
+  --bg2:#0b0f19;
+  --surface-top:#242834;
+  --surface-bot:#1c1f28;
+  --panel:linear-gradient(180deg, #242834 0%, #1c1f28 100%);
+  --panel-hero:radial-gradient(120% 140% at 100% 0%, rgba(226,232,240,.07) 0%, transparent 48%), linear-gradient(135deg, #20242f 0%, #171a22 45%, #1d212b 75%, #161920 100%);
+  --panel-inset:linear-gradient(180deg, #151821 0%, #1b1f29 100%);
+  --panel2:rgba(226,232,240,.07);
+
+  --line:rgba(148,163,184,.24);
+  --line2:rgba(148,163,184,.36);
+  --line-hover:rgba(203,213,225,.48);
+  --card-bevel:inset 0 1px 0 rgba(226,232,240,.09), 0 10px 26px -16px rgba(0,0,0,.78);
+  --card-bevel-hover:inset 0 1px 0 rgba(226,232,240,.12), 0 18px 34px -16px rgba(0,0,0,.84), 0 0 22px -6px rgba(249,115,22,.28);
+
+  --txt:#f8fafc;
+  --mut:#c3cad5;
+  --dim:#94a0b2;
+
+  /* ── Copper & Chrome Metal Accents ── */
+  --c1:#f97316;
+  --c2:#fb923c;
+  --c3:#fdba74;
+  --copper-deep:#c2410c;
+  --silver:#cbd5e1;
+  --amber:#f59e0b;
+  --green:#10b981;
+  --red:#ef4444;
+  --info:#60a5fa;
+
+  --metal-copper:linear-gradient(135deg, #9a3412 0%, #c2410c 22%, #ea580c 48%, #f97316 66%, #c2410c 100%);
+  --metal-copper-hover:linear-gradient(135deg, #b45309 0%, #ea580c 30%, #fb923c 55%, #f97316 72%, #c2410c 100%);
+  --metal-edge:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(124,45,18,.38);
+  --metal-glow:0 4px 14px rgba(234,88,12,.34);
+  --metal-glow-hover:0 8px 24px rgba(234,88,12,.48), 0 0 18px rgba(251,146,60,.36);
+
+  --copper-sweep:linear-gradient(100deg,
+    #ea580c 0%, #f97316 20%, #fb923c 32%, #e2e8f0 42%, #cbd5e1 47%,
+    #f97316 58%, #ea580c 74%, #f97316 88%, #ea580c 100%);
+  --chrome-title:linear-gradient(180deg, #ffffff 0%, #e2e8f0 52%, #94a3b8 100%);
+  --chrome-glint:linear-gradient(90deg, transparent, rgba(148,163,184,.32) 20%, rgba(226,232,240,.65) 42%, rgba(251,146,60,.62) 50%, rgba(226,232,240,.65) 58%, rgba(148,163,184,.32) 80%, transparent);
+  --grad:var(--metal-copper);
+
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --spring:cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ── CIS Portal Light Brushed-Silver & Deep Copper Mode ── */
+[data-theme="light"]{
+  --bg:#edf0f5;
+  --bg2:#f8fafc;
+  --surface-top:#ffffff;
+  --surface-bot:#eef1f5;
+  --panel:linear-gradient(180deg, #ffffff 0%, #f6f8fa 60%, #eef1f5 100%);
+  --panel-hero:radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 45%), linear-gradient(135deg, #fbfcfd 0%, #eef1f5 30%, #e2e7ee 55%, #f3f5f8 78%, #e8ecf1 100%);
+  --panel-inset:linear-gradient(180deg, #f3f6fa 0%, #ffffff 100%);
+  --panel2:rgba(15,23,42,.06);
+
+  --line:#d0d7e0;
+  --line2:#c3cbd6;
+  --line-hover:#aeb8c6;
+  --card-bevel:inset 0 1px 0 #ffffff, 0 1px 2px rgba(15,23,42,.05), 0 12px 26px -16px rgba(15,23,42,.22);
+  --card-bevel-hover:inset 0 1px 0 #ffffff, 0 16px 32px -16px rgba(15,23,42,.3), 0 0 0 3px rgba(226,232,240,.65), 0 0 20px -6px rgba(249,115,22,.28);
+
+  --txt:#0f172a;
+  --mut:#475569;
+  --dim:#64748b;
+
+  --c1:#c2410c;
+  --c2:#ea580c;
+  --c3:#9a3412;
+  --silver:#475569;
+
+  --copper-sweep:linear-gradient(100deg,
+    #9a3412 0%, #c2410c 20%, #ea580c 34%, #94a3b8 46%, #64748b 50%,
+    #ea580c 62%, #9a3412 78%, #c2410c 90%, #9a3412 100%);
+  --chrome-title:linear-gradient(180deg, #475569 0%, #0f172a 58%, #334155 100%);
+  --chrome-glint:linear-gradient(90deg, transparent, rgba(148,163,184,.7) 20%, #ffffff 42%, rgba(249,115,22,.58) 50%, #ffffff 58%, rgba(148,163,184,.7) 80%, transparent);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:var(--body);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition:background .25s ease, color .25s ease;
+}
+h1,h2,h3,h4,h5{font-family:var(--disp);letter-spacing:-.02em;line-height:1.12}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.mono{font-family:var(--mono)}
+
+/* ── CIS Portal Sweeping Copper-Chrome Metallic Text ── */
+.gt{
+  background:var(--copper-sweep) 0 0 / 250% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+  animation:sales-metal-shift 2.4s ease-in-out infinite alternate-reverse,
+            sales-metal-radiate 3.2s ease-in-out infinite;
+}
+.chrome-ink{
+  background:var(--chrome-title);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ── Signature CIS Portal Keyframes ── */
+@keyframes sales-metal-shift{
+  from{background-position:0% 50%}
+  to{background-position:100% 50%}
+}
+@keyframes sales-metal-radiate{
+  0%,100%{filter:drop-shadow(0 0 0 rgba(249,115,22,0))}
+  50%{filter:drop-shadow(0 0 6px rgba(249,115,22,.48)) drop-shadow(0 0 12px rgba(194,65,12,.22))}
+}
+@keyframes copper-total-radiate{
+  0%,100%{filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 0 3px rgba(249,115,22,.2))}
+  50%{filter:drop-shadow(0 1px 0 rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(249,115,22,.55))}
+}
+@keyframes metal-sheen{
+  0%{left:-75%}
+  18%{left:130%}
+  100%{left:130%}
+}
+@keyframes metal-sheen-now{
+  from{left:-75%}
+  to{left:130%}
+}
+@keyframes card-sheen{
+  from{left:-70%}
+  to{left:130%}
+}
+@keyframes panel-edge-run{
+  0%{left:-40%;opacity:0}
+  10%{opacity:1}
+  45%{left:100%;opacity:1}
+  46%,100%{left:100%;opacity:0}
+}
+@keyframes title-gem{
+  0%,100%{text-shadow:0 0 4px rgba(249,115,22,.4);transform:rotate(0deg)}
+  50%{text-shadow:0 0 12px rgba(249,115,22,.9);transform:rotate(45deg)}
+}
+@keyframes card-sales-breathe{
+  0%,100%{text-shadow:0 0 0 rgba(249,115,22,0)}
+  50%{text-shadow:0 0 10px rgba(249,115,22,.55), 0 0 2px rgba(249,115,22,.35)}
+}
+@keyframes account-ring-spin{
+  to{--acct-ring-angle:360deg}
+}
+@keyframes hero-icon-breathe{
+  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px -4px rgba(234,88,12,.45)}
+  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 26px -2px rgba(249,115,22,.82)}
+}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes drift{to{transform:translate(70px,45px) scale(1.12)}}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.94) translateY(18px);opacity:0}}
+
+/* ===== BACKGROUND (Graphite & Subtle Brushed Copper Ambience) ===== */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(120px);opacity:.2;animation:drift 24s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:620px;height:620px;background:#ea580c;left:-14%;top:-14%;opacity:.17}
+.aurora i:nth-child(2){width:560px;height:560px;background:#64748b;right:-12%;top:8%;animation-duration:28s;opacity:.16}
+.aurora i:nth-child(3){width:520px;height:520px;background:#c2410c;left:28%;bottom:-26%;animation-duration:32s;opacity:.12}
+[data-theme="light"] .aurora i:nth-child(1){opacity:.11}
+[data-theme="light"] .aurora i:nth-child(2){background:#94a3b8;opacity:.14}
+[data-theme="light"] .aurora i:nth-child(3){opacity:.08}
+.gridbg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 18%,#000 18%,transparent 74%);
+  mask-image:radial-gradient(ellipse at 50% 18%,#000 18%,transparent 74%);
+  opacity:.75;
+}
+[data-theme="light"] .gridbg{
+  background-image:linear-gradient(rgba(15,23,42,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.05) 1px,transparent 1px);
+}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--metal-copper);box-shadow:0 0 12px rgba(249,115,22,.6);z-index:100;width:0}
+
+/* ===== NAV (Brushed Chrome Pill + Copper Active Plates) ===== */
+nav{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;
+  display:flex;gap:4px;align-items:center;padding:6px 8px;
+  max-width:calc(100vw - 24px);
+  background:rgba(17,20,28,.86);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--line2);
+  border-radius:100px;
+  box-shadow:inset 0 1px 0 rgba(226,232,240,.1), 0 12px 38px rgba(0,0,0,.52);
+}
+[data-theme="light"] nav{
+  background:rgba(248,250,252,.9);
+  border-color:#cbd5e1;
+  box-shadow:inset 0 1px 0 #ffffff, 0 10px 30px -10px rgba(15,23,42,.22);
+}
+nav .logo{
+  font-family:var(--disp);font-weight:800;font-size:.9rem;
+  padding:6px 12px 6px 10px;display:flex;align-items:center;gap:8px;letter-spacing:.04em;
+}
+nav .logo b{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--metal-copper);
+  box-shadow:0 0 0 2px rgba(249,115,22,.28), 0 0 12px rgba(249,115,22,.7);
+}
+nav .logo span{
+  background:var(--copper-sweep) 0 0 / 250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:sales-metal-shift 2.2s ease-in-out infinite alternate-reverse, sales-metal-radiate 3.2s ease-in-out infinite;
+}
+nav a.l{
+  font-size:.77rem;font-weight:500;color:var(--mut);padding:8px 11px;border-radius:100px;
+  white-space:nowrap;flex-shrink:0;
+  transition:color .2s ease, background .2s ease, transform .2s var(--spring);
+}
+nav a.l:hover{color:var(--c3);background:rgba(249,115,22,.1);transform:translateY(-1px)}
+[data-theme="light"] nav a.l:hover{color:#c2410c;background:rgba(249,115,22,.09)}
+nav a.l.on{
+  color:#fed7aa;
+  background:linear-gradient(90deg, rgba(249,115,22,.24) 0%, rgba(194,65,12,.1) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(249,115,22,.35);
+}
+[data-theme="light"] nav a.l.on{
+  color:#c2410c;font-weight:600;
+  background:linear-gradient(90deg, rgba(249,115,22,.18) 0%, rgba(253,186,116,.14) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(234,88,12,.35);
+}
+nav a.cta{
+  position:relative;overflow:hidden;isolation:isolate;
+  font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;flex-shrink:0;
+  background:var(--metal-copper);
+  padding:8px 16px;border-radius:100px;margin-left:4px;
+  text-shadow:0 1px 1px rgba(124,45,18,.5);
+  box-shadow:var(--metal-edge), var(--metal-glow);
+  transition:transform .2s var(--spring), box-shadow .25s ease;
+}
+nav a.cta::after{
+  content:"";position:absolute;top:0;bottom:0;left:-75%;width:50%;
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 80%, transparent 100%);
+  transform:skewX(-20deg);pointer-events:none;
+  animation:metal-sheen 6s ease-in-out infinite;
+}
+nav a.cta:hover{background:var(--metal-copper-hover);transform:translateY(-1.5px);box-shadow:var(--metal-edge), var(--metal-glow-hover)}
+nav a.cta:hover::after{animation:metal-sheen-now .8s ease-out}
+nav a.cta:active{transform:scale(.96)}
+
+.theme-btn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);
+  background:linear-gradient(180deg, #2c313e 0%, #20242e 100%);
+  color:#fdba74;cursor:pointer;display:inline-grid;place-items:center;font-size:.9rem;margin-left:2px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .2s var(--spring), border-color .2s ease, box-shadow .2s ease;
+}
+[data-theme="light"] .theme-btn{
+  background:linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
+  border-color:#cfd6df;color:#c2410c;
+  box-shadow:inset 0 1px 0 #ffffff, 0 1px 2px rgba(15,23,42,.08);
+}
+.theme-btn:hover{border-color:#f97316;transform:translateY(-1px);box-shadow:0 0 12px rgba(249,115,22,.32)}
+.theme-btn:active{transform:scale(.94)}
+@media(max-width:960px){nav a.l{display:none}}
+
+/* ===== TABS (Brushed Tray + Copper Active Switch) ===== */
+[hidden]{display:none!important}
+.tabs{
+  display:flex;gap:3px;
+  background:linear-gradient(180deg, #161922 0%, #1d212b 100%);
+  border:1px solid rgba(148,163,184,.22);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.4);
+  border-radius:100px;padding:3px;margin:0 4px;
+}
+[data-theme="light"] .tabs{
+  background:linear-gradient(180deg, #e7ebf0 0%, #eef1f5 100%);
+  border-color:#cfd6df;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.08), 0 1px 0 #ffffff;
+}
+.tabs button{
+  position:relative;overflow:hidden;white-space:nowrap;
+  font-family:inherit;font-size:.76rem;font-weight:600;color:var(--mut);
+  background:none;border:none;padding:7px 14px;border-radius:100px;cursor:pointer;
+  transition:background .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease;
+}
+.tabs button:not(.on):hover{color:var(--c3);background:rgba(249,115,22,.08)}
+[data-theme="light"] .tabs button:not(.on):hover{color:#c2410c;background:rgba(255,255,255,.65)}
+.tabs button.on{
+  background:var(--metal-copper);color:#fff;
+  text-shadow:0 1px 1px rgba(124,45,18,.48);
+  box-shadow:var(--metal-edge), 0 2px 10px rgba(234,88,12,.38);
+}
+.tabs button:active{transform:scale(.96)}
+
+/* ===== HERO ===== */
+header.hero{min-height:100vh;display:flex;align-items:center;padding:126px 0 68px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+
+/* Recessed Steel Plaque Label (CIS Portal Account-Type Plaque DNA) */
+.pill{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:.71rem;font-weight:600;letter-spacing:.04em;
+  color:#e2e8f0;padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(203,213,225,.24);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 50%),
+    linear-gradient(90deg, #262b36 0%, #343a47 28%, #282d38 55%, #373d4a 78%, #252a35 100%);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.06), 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .2s ease, box-shadow .25s ease, transform .2s var(--spring);
+}
+[data-theme="light"] .pill{
+  color:#1e293b;border-color:#b8c2ce;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.65) 0%, rgba(255,255,255,0) 50%),
+    linear-gradient(90deg, #d7dde5 0%, #eef1f5 25%, #dde2e9 52%, #f4f6f9 76%, #d9dfe7 100%);
+  text-shadow:0 1px 0 rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.15), inset 0 -1px 0 rgba(255,255,255,.9), 0 1px 0 rgba(255,255,255,.95);
+}
+.pill::after{
+  content:"";position:absolute;top:0;bottom:0;left:-75%;width:45%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.26) 50%, transparent);
+  transform:skewX(-20deg);pointer-events:none;
+  animation:metal-sheen 7.5s ease-in-out infinite;
+}
+.pill:hover{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.16), 0 4px 14px rgba(249,115,22,.18);transform:translateY(-1px)}
+.pill .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(16,185,129,.7);animation:pulse 2s infinite;flex:none}
+
+.hero h1{font-size:clamp(2.6rem,5.8vw,4.55rem);margin:22px 0 18px;font-weight:800;letter-spacing:-.025em}
+.hero .role{font-family:var(--mono);font-size:.98rem;color:var(--mut);min-height:1.6em}
+.hero .role b{color:var(--c2);font-weight:600}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--c1);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.hero p.lead{font-size:1.05rem;color:var(--mut);max-width:600px;margin:18px 0 30px;line-height:1.68}
+.hero p.lead b{color:var(--txt);font-weight:600}
+
+/* ── CIS Portal Brushed Copper & Steel Action Buttons ── */
+.btns{display:flex;gap:11px;flex-wrap:wrap}
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 21px;border-radius:11px;
+  font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;
+  color:#e2e8f0;
+  background:linear-gradient(180deg, #2c313e 0%, #20242e 100%);
+  border:1px solid rgba(148,163,184,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px -4px rgba(0,0,0,.45);
+  transition:transform .2s var(--spring), box-shadow .25s ease, border-color .2s ease, color .2s ease, background .2s ease;
+}
+[data-theme="light"] .btn{
+  color:#334155;
+  background:linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
+  border:1px solid #cfd6df;
+  box-shadow:inset 0 1px 0 #ffffff, 0 1px 2px rgba(15,23,42,.08);
+}
+.btn:hover{
+  border-color:#f97316;
+  color:#fdba74;
+  transform:translateY(-2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(249,115,22,.26), 0 6px 18px rgba(249,115,22,.24);
+}
+[data-theme="light"] .btn:hover{
+  color:#c2410c;
+  background:linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+  box-shadow:inset 0 1px 0 #ffffff, 0 0 0 1px rgba(249,115,22,.25), 0 6px 16px rgba(249,115,22,.2);
+}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+
+.btn.pri,
+[data-theme="light"] .btn.pri{
+  background:var(--metal-copper);
+  color:#fff;
+  border:none;
+  text-shadow:0 1px 1px rgba(124,45,18,.5);
+  box-shadow:var(--metal-edge), var(--metal-glow);
+}
+.btn.pri::after{
+  content:"";position:absolute;top:0;bottom:0;left:-75%;width:50%;
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 80%, transparent 100%);
+  transform:skewX(-20deg);pointer-events:none;z-index:1;
+  animation:metal-sheen 6s ease-in-out infinite;
+}
+.btn.pri:hover,
+[data-theme="light"] .btn.pri:hover{
+  background:var(--metal-copper-hover);
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:var(--metal-edge), var(--metal-glow-hover);
+}
+.btn.pri:hover::after{animation:metal-sheen-now .8s ease-out}
+
+/* Hero stats in CIS copper-and-silver sweeping wave */
+.stats{display:grid;grid-template-columns:repeat(5,auto);gap:28px;margin-top:44px;justify-content:start}
+@media(max-width:620px){.stats{grid-template-columns:repeat(3,auto);gap:20px}}
+.stat b{
+  display:block;font-family:var(--disp);font-size:2.1rem;font-weight:800;line-height:1.1;
+  background:var(--copper-sweep) 0 0 / 250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:sales-metal-shift 2.6s ease-in-out infinite alternate-reverse, copper-total-radiate 3.2s ease-in-out infinite;
+}
+.stat span{font-family:var(--mono);font-size:.66rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+/* Terminal (CIS Portal Brushed Panel + Running Copper Top Beam) */
+.term{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg, #161923 0%, #0f121a 100%);
+  border:1px solid rgba(148,163,184,.34);
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(226,232,240,.1), 0 28px 70px rgba(0,0,0,.55), 0 0 24px -10px rgba(249,115,22,.2);
+}
+.term::before{
+  content:"";position:absolute;top:0;left:-40%;width:40%;height:2px;z-index:3;
+  background:linear-gradient(90deg, transparent, rgba(226,232,240,.9) 40%, #f97316 50%, rgba(226,232,240,.9) 60%, transparent);
+  filter:drop-shadow(0 0 5px rgba(249,115,22,.7));
+  animation:panel-edge-run 7s ease-in-out infinite;
+  pointer-events:none;
+}
+.term .bar{
+  display:flex;align-items:center;gap:7px;padding:12px 15px;
+  border-bottom:1px solid rgba(148,163,184,.18);
+  background:linear-gradient(180deg, #252936 0%, #1c1f29 100%);
+}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2a3140}
+.term .bar i:nth-child(1){background:#ef4444}.term .bar i:nth-child(2){background:#f59e0b}.term .bar i:nth-child(3){background:#10b981}
+.term .bar span{margin-left:10px;font-family:var(--mono);font-size:.7rem;color:#94a3b8}
+.term pre{font-family:var(--mono);font-size:.78rem;line-height:1.85;padding:20px 20px 24px;min-height:352px;color:#cbd5e1;white-space:pre-wrap}
+.term .p{color:#f97316}.term .ok{color:#10b981}.term .k{color:#fdba74}.term .d{color:#64748b}.term .a{color:#fbbf24}
+
+/* Marquee */
+.marq{
+  border-block:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(148,163,184,.05), rgba(148,163,184,.02));
+  overflow:hidden;padding:16px 0;position:relative;z-index:2;
+}
+.marq div{display:flex;gap:42px;width:max-content;animation:scroll 40s linear infinite;font-family:var(--mono);font-size:.8rem;color:var(--dim)}
+.marq span{display:flex;align-items:center;gap:42px;white-space:nowrap}
+.marq span::after{content:"◆";color:var(--c1);font-size:.52rem;text-shadow:0 0 6px rgba(249,115,22,.6)}
+
+/* ===== SECTIONS & CIS METAL HEADERS ===== */
+section{padding:106px 0;position:relative}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:.74rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--c2);
+}
+.eyebrow::before{
+  content:"◆";color:#f97316;font-size:.78rem;display:inline-block;
+  text-shadow:0 0 8px rgba(249,115,22,.75);
+  animation:title-gem 2.8s ease-in-out infinite;
+}
+.eyebrow::after{
+  content:"";flex:1;max-width:180px;height:1px;margin-left:4px;
+  background:linear-gradient(90deg, rgba(249,115,22,.6), rgba(148,163,184,.4) 40%, transparent);
+}
+.sh{max-width:780px;margin-bottom:52px}
+.sh h2{font-size:clamp(2rem,4.1vw,3.15rem);margin:14px 0 16px;font-weight:800}
+.sh p{color:var(--mut);font-size:1.02rem;line-height:1.65}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ── CIS Portal Brushed Silver / Dark Graphite Metal Card ── */
+.card{
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line2);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--card-bevel);
+  transition:border-color .25s ease, transform .25s var(--spring), box-shadow .25s ease;
+}
+/* Polished top chrome edge with a copper glint in the center */
+.card::before{
+  content:"";position:absolute;top:0;left:7%;right:7%;height:1px;z-index:2;
+  background:var(--chrome-glint);pointer-events:none;
+}
+/* Hover diagonal metallic sheen (applied to interactive cards) */
+.step::after,.pc::after,.pl::after,.as::after,.cvstats .kpi::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,0) 25%, rgba(226,232,240,.1) 50%, rgba(255,255,255,0) 75%, transparent 100%);
+  transform:skewX(-18deg);pointer-events:none;opacity:0;
+}
+[data-theme="light"] :is(.step,.pc,.pl,.as,.cvstats .kpi)::after{
+  background:linear-gradient(100deg, transparent 0%, rgba(255,255,255,0) 25%, rgba(255,255,255,.68) 50%, rgba(255,255,255,0) 75%, transparent 100%);
+}
+:is(.step,.pc,.pl,.as,.cvstats .kpi):hover::after{opacity:1;animation:card-sheen .9s ease-out}
+.card:hover{border-color:var(--line-hover);box-shadow:var(--card-bevel-hover)}
+
+/* Loop */
+.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+@media(max-width:980px){.loop{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.loop{grid-template-columns:1fr}}
+.step{padding:24px 20px 22px}
+.step:hover{transform:translateY(-3px)}
+.step .n{
+  font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.12em;
+  color:var(--c1);animation:card-sales-breathe 3.2s ease-in-out infinite;
+}
+.step .ic{
+  width:42px;height:42px;border-radius:12px;margin:14px 0 12px;
+  display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(180deg, #2c313e 0%, #20242e 100%);
+  border:1px solid rgba(203,213,225,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 14px -4px rgba(249,115,22,.4);
+}
+[data-theme="light"] .step .ic{
+  background:linear-gradient(180deg, #ffffff 0%, #e9edf2 100%);
+  border-color:#d5dbe3;box-shadow:inset 0 1px 0 #ffffff, 0 2px 6px rgba(15,23,42,.08);
+}
+.step h4{font-size:1.08rem;margin-bottom:8px}
+.step p{font-size:.84rem;color:var(--mut);line-height:1.55}
+.step .ev{margin-top:14px;font-family:var(--mono);font-size:.68rem;color:var(--dim);border-top:1px dashed var(--line);padding-top:11px}
+
+/* Flagship */
+.flag{display:grid;grid-template-columns:.92fr 1.08fr;gap:0;margin-bottom:28px;background:var(--panel-hero)}
+.flag.rev{grid-template-columns:1.08fr .92fr}
+.flag.rev .ft{order:2}
+@media(max-width:1000px){.flag,.flag.rev{grid-template-columns:1fr}.flag.rev .ft{order:0}}
+.ft{padding:36px 34px}
+
+/* CIS Portal Metal Badges & Tags */
+.tag{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--mono);font-size:.67rem;font-weight:700;letter-spacing:.08em;
+  padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  color:var(--c2);
+  background:linear-gradient(180deg, rgba(148,163,184,.14), rgba(148,163,184,.06));
+  border:1px solid rgba(249,115,22,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 14px -6px rgba(249,115,22,.45);
+}
+[data-theme="light"] .tag{
+  background:linear-gradient(180deg, #ffffff 0%, #eef1f5 100%);
+  border-color:#d0d7e0;color:#c2410c;
+  box-shadow:inset 0 1px 0 #ffffff, 0 1px 2px rgba(15,23,42,.06);
+}
+.tag.hot::before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:#f97316;box-shadow:0 0 8px rgba(249,115,22,.85);flex:none;
+}
+.tag.hot::after{
+  content:"";position:absolute;top:0;bottom:0;left:-75%;width:50%;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.32) 50%, transparent);
+  transform:skewX(-20deg);animation:metal-sheen 6.8s ease-in-out infinite;
+}
+.ft h3{font-size:1.85rem;margin-bottom:14px;font-weight:800}
+.ft>p{color:var(--mut);font-size:.94rem;margin-bottom:18px}
+.ft ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.ft li{font-size:.86rem;color:var(--mut);padding-left:20px;position:relative;line-height:1.55}
+.ft li::before{content:"";position:absolute;left:0;top:.58em;width:10px;height:2px;background:var(--metal-copper);border-radius:2px}
+.ft li b{color:var(--txt);font-weight:600}
+
+/* Quiet Brushed Steel Chips with Copper Hover */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{
+  font-family:var(--mono);font-size:.67rem;font-weight:600;padding:5px 10px;border-radius:7px;
+  color:#cbd5e1;
+  background:linear-gradient(180deg, rgba(148,163,184,.14) 0%, rgba(148,163,184,.06) 100%);
+  border:1px solid rgba(148,163,184,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .18s var(--spring), border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+[data-theme="light"] .chips span{
+  color:#475569;
+  background:linear-gradient(180deg, #ffffff 0%, #f1f4f7 100%);
+  border-color:#d5dbe3;box-shadow:inset 0 1px 0 #ffffff;
+}
+.chips span:hover{
+  transform:translateY(-1px);border-color:#f97316;color:var(--c2);
+  box-shadow:0 3px 10px -3px rgba(249,115,22,.35);
+}
+
+.fv{
+  background:linear-gradient(180deg, rgba(15,23,42,.22), rgba(3,7,18,.42));
+  border-left:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:15px;justify-content:center;
+}
+[data-theme="light"] .fv{background:linear-gradient(180deg, rgba(226,232,240,.35), rgba(203,213,225,.25))}
+.flag.rev .fv{border-left:none;border-right:1px solid var(--line);order:1}
+@media(max-width:1000px){.fv,.flag.rev .fv{border:none;border-top:1px solid var(--line)}}
+.cap{font-family:var(--mono);font-size:.66rem;color:var(--dim);display:flex;justify-content:space-between;gap:10px;letter-spacing:.04em}
+.live{color:var(--green)}.live::before{content:"● ";animation:blink 1.4s steps(1) infinite}
+
+/* InfraPulse dash (always dark instrument console for contrast) */
+.dash{background:#0b0f18;border:1px solid rgba(148,163,184,.28);border-radius:14px;padding:14px;color:#e2e8f0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.dash .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;font-size:.72rem}
+.dash .top b{font-family:var(--disp);font-size:.92rem;color:#f8fafc}
+.kp{display:flex;gap:7px}
+.kp span{font-family:var(--mono);font-size:.65rem;padding:3px 9px;border-radius:6px;border:1px solid rgba(148,163,184,.24);color:#cbd5e1}
+.kp .u{color:#34d399}.kp .dn{color:#fb7185}
+.sens{display:grid;gap:6px}
+.sr{display:grid;grid-template-columns:12px 1.25fr .5fr 1fr 56px;align-items:center;gap:10px;font-size:.72rem;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid transparent;transition:.3s}
+.sr .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}
+.sr .nm{font-family:var(--mono);color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr .ty{font-family:var(--mono);font-size:.62rem;color:#94a3b8}
+.sr .ms{font-family:var(--mono);text-align:right;color:#cbd5e1}
+.sr svg{width:100%;height:20px}
+.sr.down{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.48)}
+.sr.down .dot{background:#ef4444;box-shadow:0 0 10px #ef4444}
+.sr.down .ms{color:#fca5a5}
+.feed{font-family:var(--mono);font-size:.65rem;color:#94a3b8;height:62px;overflow:hidden;display:flex;flex-direction:column-reverse;gap:3px;margin-top:10px;border-top:1px dashed rgba(148,163,184,.22);padding-top:9px}
+.feed .e{animation:in .4s}.feed .e.al{color:#fb7185}.feed .e.ok{color:#34d399}
+.arch{background:#0b0f18;border:1px solid rgba(148,163,184,.26);border-radius:14px;padding:6px}
+.arch svg{width:100%;height:auto;display:block}
+.arch text{font-family:var(--mono);fill:#94a3b8;font-size:10px}
+.arch .t{fill:#f8fafc;font-weight:600;font-size:11px}
+
+/* Interactive Controls & Charts */
+.ctl{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.ctl{grid-template-columns:1fr}}
+.ctl label{font-family:var(--mono);font-size:.66rem;color:var(--mut);display:flex;justify-content:space-between;margin-bottom:6px}
+.ctl label b{color:var(--c1);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;background:rgba(148,163,184,.28);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--metal-copper);cursor:pointer;box-shadow:0 0 12px rgba(249,115,22,.65);border:2px solid #f8fafc}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#f97316;border:2px solid #f8fafc;cursor:pointer}
+.chart{background:#0b0f18;border:1px solid rgba(148,163,184,.28);border-radius:14px;padding:12px;position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--mono);font-size:9px;fill:#94a3b8}
+.tip{position:absolute;pointer-events:none;background:rgba(11,15,24,.96);border:1px solid rgba(249,115,22,.45);border-radius:9px;padding:7px 10px;font-family:var(--mono);font-size:.68rem;color:#e2e8f0;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:5}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{
+  position:relative;overflow:hidden;
+  background:var(--panel-inset);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.kpi span{font-family:var(--mono);font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.kpi b{display:block;font-family:var(--disp);font-size:1.35rem;margin-top:3px;font-weight:800;color:var(--txt)}
+.kpi b.up{color:var(--c1);animation:card-sales-breathe 3.2s ease-in-out infinite}
+
+/* Segmented controls (CIS filter-chips DNA) */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{
+  font-family:var(--mono);font-size:.69rem;font-weight:600;padding:7px 13px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--panel);color:var(--mut);cursor:pointer;
+  transition:transform .16s var(--spring), border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.seg button:hover:not(.on){border-color:#f97316;color:var(--c2);transform:translateY(-1px)}
+.seg button.on{
+  background:var(--metal-copper);color:#fff;border-color:transparent;
+  text-shadow:0 1px 1px rgba(124,45,18,.48);
+  box-shadow:var(--metal-edge), 0 3px 10px rgba(234,88,12,.38);
+}
+.seg button:active{transform:scale(.96)}
+
+.badge{font-family:var(--mono);font-size:.65rem;padding:3px 9px;border-radius:6px;font-weight:600}
+.badge.stable{background:rgba(249,115,22,.16);color:#fb923c}.badge.fast{background:rgba(239,68,68,.18);color:#fca5a5}.badge.none{background:rgba(148,163,184,.18);color:#cbd5e1}
+.formula{
+  font-family:var(--mono);font-size:.79rem;text-align:center;padding:13px;border-radius:12px;
+  background:linear-gradient(180deg, rgba(249,115,22,.09), rgba(249,115,22,.03));
+  border:1px dashed rgba(249,115,22,.46);color:var(--txt);
+}
+.formula b{color:var(--c1)}
+
+/* ===== SYSTEMS GRID ===== */
+.filters{
+  display:inline-flex;gap:6px;flex-wrap:wrap;margin-bottom:28px;padding:5px;border-radius:100px;
+  background:var(--panel-inset);border:1px solid var(--line2);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.3);
+}
+[data-theme="light"] .filters{box-shadow:inset 0 1px 2px rgba(15,23,42,.08), 0 1px 0 #ffffff}
+.filters button{
+  position:relative;overflow:hidden;
+  font-family:var(--mono);font-size:.73rem;font-weight:600;padding:8px 16px;border-radius:100px;
+  border:none;background:transparent;color:var(--mut);cursor:pointer;
+  transition:background .2s ease, color .2s ease, box-shadow .2s ease, transform .15s var(--spring);
+}
+.filters button:not(.on):hover{color:var(--c2);background:rgba(249,115,22,.08)}
+.filters button.on{
+  background:var(--metal-copper);color:#fff;
+  text-shadow:0 1px 1px rgba(124,45,18,.48);
+  box-shadow:var(--metal-edge), 0 3px 12px rgba(234,88,12,.38);
+}
+.filters button:active{transform:scale(.96)}
+
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:1020px){.pg{grid-template-columns:1fr 1fr}}
+@media(max-width:660px){.pg{grid-template-columns:1fr}}
+.pc{cursor:pointer;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-4px)}
+.pc.hide{display:none}
+.pc .mv{background:#0b0f18;border-bottom:1px solid var(--line);padding:14px;position:relative}
+.pc .mv svg{width:100%;height:auto;display:block}
+.pc .new-pill{
+  position:absolute;top:12px;right:12px;
+  font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;color:#fff;background:var(--metal-copper);
+  box-shadow:var(--metal-edge), 0 2px 10px rgba(234,88,12,.45);
+}
+.pc .pb{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+.pc .k{font-family:var(--mono);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.pc h3{font-size:1.26rem;font-weight:800}
+.pc p{font-size:.84rem;color:var(--mut);line-height:1.55}
+.pc .imp{
+  font-size:.77rem;color:var(--txt);padding:9px 12px;border-radius:10px;
+  background:var(--panel-inset);border:1px solid var(--line);border-left:3px solid var(--ac,var(--c1));margin-top:2px;
+}
+.pc .more{
+  margin-top:auto;font-family:var(--mono);font-size:.72rem;font-weight:600;
+  color:var(--c1);padding-top:6px;display:inline-flex;align-items:center;gap:6px;
+  transition:transform .2s var(--spring);
+}
+.pc:hover .more{transform:translateX(3px);text-shadow:0 0 10px rgba(249,115,22,.45)}
+
+/* ===== MODAL ===== */
+#modal{position:fixed;inset:0;z-index:200;background:rgba(3,7,18,.8);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px}
+#modal.open{display:flex;animation:fade .22s}
+.mb{
+  width:min(790px,100%);max-height:88vh;overflow:auto;
+  background:var(--panel-hero);border:1px solid var(--line2);border-radius:22px;
+  padding:36px;position:relative;animation:pop .32s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 28px 80px rgba(0,0,0,.65);
+}
+.mb::before{content:"";position:absolute;top:0;left:6%;right:6%;height:1px;background:var(--chrome-glint)}
+.mb .x{
+  position:absolute;top:18px;right:20px;width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--line2);background:var(--panel);color:var(--txt);cursor:pointer;font-size:1rem;
+  transition:border-color .2s ease, transform .2s var(--spring), color .2s ease;
+}
+.mb .x:hover{border-color:#f97316;color:var(--c1);transform:scale(1.06)}
+.mb h3{font-size:2rem;margin:10px 0 20px;font-weight:800}
+.mb .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+@media(max-width:620px){.mb .two{grid-template-columns:1fr}}
+.mb .box{padding:16px 18px;border-radius:14px;background:var(--panel-inset);border:1px solid var(--line)}
+.mb .box h5{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px}
+.mb .box p{font-size:.87rem;color:var(--mut)}
+.mb h6{font-family:var(--mono);font-size:.7rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:6px 0 11px}
+.mb ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.mb li{font-size:.87rem;color:var(--mut);padding-left:20px;position:relative;line-height:1.55}
+.mb li::before{content:"▸";position:absolute;left:0;color:var(--ac,var(--c1))}
+
+/* Standards */
+.pil{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:1000px){.pil{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pil{grid-template-columns:1fr}}
+.pl{padding:24px 20px}
+.pl:hover{transform:translateY(-3px)}
+.pl .em{
+  width:42px;height:42px;border-radius:12px;margin-bottom:14px;display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(180deg, #2c313e 0%, #20242e 100%);
+  border:1px solid rgba(203,213,225,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 14px -4px rgba(249,115,22,.35);
+}
+[data-theme="light"] .pl .em{background:linear-gradient(180deg, #ffffff 0%, #e9edf2 100%);border-color:#d5dbe3}
+.pl h4{font-size:1rem;margin-bottom:9px}
+.pl ul{list-style:none;display:grid;gap:7px}
+.pl li{font-size:.77rem;color:var(--mut);line-height:1.5;padding-left:14px;position:relative}
+.pl li::before{content:"◆";position:absolute;left:0;color:var(--c1);font-size:.5rem;top:.35em}
+.note{margin-top:20px;font-family:var(--mono);font-size:.72rem;color:var(--dim);text-align:center}
+
+/* AI Native */
+.ai{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media(max-width:980px){.ai{grid-template-columns:1fr}}
+.lane{display:flex;flex-direction:column;gap:0;padding:30px}
+.ln{display:flex;gap:18px;padding-bottom:22px;position:relative}
+.ln:not(:last-child)::before{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:linear-gradient(#f97316,transparent)}
+.ln .dt{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.72rem;font-weight:700;color:#fff;flex:none;
+  background:var(--metal-copper);border:1px solid rgba(255,255,255,.32);
+  box-shadow:var(--metal-edge), 0 4px 12px -3px rgba(234,88,12,.55);
+}
+.ln h4{font-size:1rem;margin-bottom:4px}
+.ln p{font-size:.84rem;color:var(--mut)}
+.road{padding:30px}
+.road h4{font-size:1.12rem;margin-bottom:4px}
+.rd{display:grid;gap:10px;margin-top:16px}
+.rp{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel-inset);display:flex;gap:12px;align-items:flex-start;font-size:.8rem;transition:border-color .2s ease}
+.rp:hover{border-color:rgba(249,115,22,.5)}
+.rp b{font-family:var(--mono);font-size:.64rem;padding:4px 9px;border-radius:6px;flex:none;margin-top:1px;font-weight:700}
+.rp.a b{background:rgba(16,185,129,.16);color:#10b981}
+.rp.b b{background:rgba(249,115,22,.18);color:var(--c1)}
+.rp.c b{background:rgba(148,163,184,.2);color:var(--silver)}
+.rp span{color:var(--mut)}.rp em{font-style:normal;color:var(--txt);display:block;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tools span{
+  font-family:var(--mono);font-size:.72rem;font-weight:600;padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--panel-inset);color:var(--mut);
+  transition:border-color .2s ease, color .2s ease, transform .18s var(--spring);
+}
+.tools span:hover{border-color:#f97316;color:var(--c1);transform:translateY(-1px)}
+
+/* Quote + Contact */
+.quote{text-align:center;padding:86px 0}
+.quote p{font-family:var(--disp);font-size:clamp(1.6rem,3.5vw,2.55rem);max-width:900px;margin:0 auto;line-height:1.25;font-weight:600}
+.quote small{display:block;margin-top:22px;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+.contact{
+  position:relative;overflow:hidden;
+  padding:62px 40px;text-align:center;
+  background:radial-gradient(620px circle at 50% 0%, rgba(249,115,22,.16), transparent 65%), var(--panel-hero);
+  border:1px solid var(--line2);border-radius:26px;box-shadow:var(--card-bevel);
+}
+.contact::before{
+  content:"";position:absolute;top:0;left:-40%;width:40%;height:2px;
+  background:linear-gradient(90deg, transparent, rgba(226,232,240,.9) 40%, #f97316 50%, rgba(226,232,240,.9) 60%, transparent);
+  filter:drop-shadow(0 0 5px rgba(249,115,22,.7));
+  animation:panel-edge-run 7s ease-in-out infinite;
+}
+.contact .eyebrow{justify-content:center}
+.contact .eyebrow::after{display:none}
+.contact h2{font-size:clamp(2rem,4.5vw,3.3rem);margin:14px 0 16px;font-weight:800}
+.contact p{color:var(--mut);max-width:620px;margin:0 auto 28px}
+.roles{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+.roles span{
+  font-family:var(--mono);font-size:.73rem;font-weight:600;padding:8px 15px;border-radius:999px;
+  border:1px solid rgba(249,115,22,.42);color:var(--c2);
+  background:linear-gradient(180deg, rgba(249,115,22,.12), rgba(249,115,22,.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .2s var(--spring), box-shadow .2s ease;
+}
+.roles span:hover{transform:translateY(-2px);box-shadow:0 6px 16px -4px rgba(249,115,22,.35)}
+.contact .btns{justify-content:center}
+footer{padding:44px 0 60px;text-align:center;font-size:.75rem;color:var(--dim);font-family:var(--mono);position:relative;z-index:2;line-height:1.9}
+
+/* ===== RÉSUMÉ VIEW ===== */
+#view-cv{padding:118px 0 40px}
+.cvhead{
+  display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;
+  padding:34px 36px;margin-bottom:18px;background:var(--panel-hero);
+}
+@media(max-width:900px){.cvhead{grid-template-columns:auto 1fr}.cvact{grid-column:1/-1}}
+@media(max-width:560px){.cvhead{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 20px}}
+
+/* CIS Portal Spinning Chrome-Copper Avatar Medallion */
+.av{
+  position:relative;width:104px;height:104px;flex:none;border-radius:50%;
+  border:3px solid transparent;
+  background:
+    var(--metal-copper) padding-box,
+    conic-gradient(from var(--acct-ring-angle, 0deg), #f8fafc, #94a3b8, #f97316, #e2e8f0, #64748b, #f8fafc) border-box;
+  box-shadow:0 0 0 1px rgba(148,163,184,.5), 0 8px 24px -4px rgba(234,88,12,.55);
+  animation:account-ring-spin 6s linear infinite;
+  display:grid;place-items:center;
+}
+.av span{font:800 2rem var(--disp);color:#fff;text-shadow:0 1px 2px rgba(124,45,18,.6)}
+.cvhead h1{font-size:clamp(1.9rem,4vw,2.75rem);margin:8px 0 6px;font-weight:800}
+.cvhead .ttl{
+  font-family:var(--mono);font-size:.9rem;font-weight:600;color:var(--c1);
+  animation:card-sales-breathe 3.2s ease-in-out infinite;
+}
+.cvhead .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:560px){.cvhead .meta{justify-content:center}}
+.cvhead .meta span{
+  font-size:.75rem;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--panel-inset);color:var(--mut);
+}
+.cvact{display:flex;flex-direction:column;gap:9px;min-width:176px}
+@media(max-width:900px){.cvact{flex-direction:row;flex-wrap:wrap}}
+.cvact .btn{justify-content:center;padding:11px 18px;font-size:.83rem}
+.cvstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:640px){.cvstats{grid-template-columns:1fr 1fr}}
+.cvstats .kpi{padding:18px 20px;background:var(--panel);border-radius:16px}
+.cvstats .kpi:hover{transform:translateY(-3px)}
+.cvstats .kpi b{
+  font-size:2rem;
+  background:var(--copper-sweep) 0 0 / 250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:sales-metal-shift 2.6s ease-in-out infinite alternate-reverse, copper-total-radiate 3.2s ease-in-out infinite;
+}
+.cvtoggle{
+  display:inline-flex;gap:4px;margin-bottom:18px;background:var(--panel-inset);
+  padding:4px;border-radius:12px;border:1px solid var(--line2);
+}
+.cvtoggle button{font-family:var(--mono);font-size:.73rem;font-weight:600;padding:8px 16px;border-radius:9px;border:none;background:none;color:var(--mut);cursor:pointer;transition:.2s}
+.cvtoggle button.on{background:var(--metal-copper);color:#fff;box-shadow:var(--metal-edge), 0 2px 8px rgba(234,88,12,.35)}
+@media(pointer:coarse){.cvtoggle{display:none}}
+.cvgrid{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+@media(max-width:1000px){.cvgrid{grid-template-columns:1fr}}
+.cvside{position:sticky;top:84px;display:grid;gap:16px}
+@media(max-width:1000px){.cvside{position:static}}
+.cvbox{padding:22px}
+.cvbox h4{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--c1);margin-bottom:12px}
+.cvbox p{font-size:.87rem;color:var(--mut);line-height:1.65}
+.sg{margin-bottom:14px}.sg:last-child{margin-bottom:0}
+.sg small{display:block;font-size:.72rem;font-weight:600;margin-bottom:7px;font-family:var(--mono)}
+.edu b{display:block;font-family:var(--disp);font-size:1rem}
+.edu span{font-size:.8rem;color:var(--mut)}
+.cvmain{display:grid;gap:20px;min-width:0}
+.pathc{padding:26px 24px 20px}
+.pathc h3,.expc h3,.certc h3,.aic h3{font-size:1.35rem;margin-bottom:4px;font-weight:800}
+.pathc>p,.certc>p,.aic>p{font-size:.84rem;color:var(--mut);margin-bottom:18px}
+.pscroll{overflow-x:auto;padding:6px 4px 12px;-webkit-overflow-scrolling:touch}
+.path{position:relative;display:flex;min-width:740px;padding:34px 28px 0 0}
+.path::before{content:"";position:absolute;left:0;right:0;top:41px;height:2px;background:var(--line2)}
+.path::after{content:"";position:absolute;left:0;top:41px;height:2px;width:0;background:var(--metal-copper);transition:width 2s cubic-bezier(.3,.7,.2,1) .2s}
+.path.in::after{width:100%}
+.node{flex:1;position:relative;padding-top:22px;opacity:0;transform:translateY(14px);transition:.6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*.2s + .25s)}
+.path.in .node{opacity:1;transform:none}
+.node::before{content:"";position:absolute;left:0;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--bg2);border:2px solid var(--nc,var(--c1));box-shadow:0 0 12px var(--nc,var(--c1))}
+.node.now::before{background:var(--nc);animation:pulse 2s infinite}
+.node .yr{position:absolute;left:0;top:-30px;font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--nc,var(--c1))}
+.node b{display:block;font-family:var(--disp);font-size:.86rem;line-height:1.25;padding-right:12px}
+.node span{display:block;font-size:.7rem;color:var(--dim);margin-top:4px;padding-right:12px;line-height:1.4}
+.expc{padding:26px 24px}
+.tl{position:relative;display:grid;gap:14px;margin-top:20px;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(#f97316, #94a3b8, transparent)}
+.job{position:relative;padding:20px 22px;background:var(--panel-inset);border:1px solid var(--line);border-radius:16px;transition:.25s ease}
+.job:hover{border-color:rgba(249,115,22,.45)}
+.job::before{content:"";position:absolute;left:-26px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--bg2);border:2px solid var(--jc);box-shadow:0 0 10px var(--jc)}
+.job.now{background:linear-gradient(135deg, rgba(249,115,22,.1), rgba(148,163,184,.04));border-color:rgba(249,115,22,.38)}
+.jh{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.jh h4{font-size:1.1rem;line-height:1.25;font-weight:700}
+.jh .org{font-size:.84rem;color:var(--mut);margin-top:3px}
+.jh .org em{font-style:normal;color:var(--dim);font-size:.74rem}
+.jd{text-align:right;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+.jd b{display:inline-block;margin-top:5px;font-weight:600;color:var(--jc);padding:3px 9px;border-radius:6px;background:rgba(148,163,184,.12)}
+@media(max-width:560px){.jd{text-align:left}}
+.job ul{list-style:none;display:grid;gap:9px;margin-top:14px}
+.job li{font-size:.85rem;color:var(--mut);line-height:1.55;padding-left:18px;position:relative}
+.job li::before{content:"▸";position:absolute;left:0;color:var(--jc)}
+.job li.mo{display:none}
+.job.open li.mo{display:block;animation:in .35s}
+.job .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.job .tg span{font-family:var(--mono);font-size:.64rem;padding:4px 9px;border-radius:7px;background:var(--panel);border:1px solid var(--line);color:var(--mut)}
+.job .tgl{margin-top:12px;font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--jc);background:none;border:none;cursor:pointer;padding:4px 0}
+.job .tgl:hover{text-decoration:underline}
+.certc,.aic{padding:26px 24px}
+.cg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:700px){.cg{grid-template-columns:1fr}}
+.cgb{padding:16px 18px;border-radius:14px;background:var(--panel-inset);border:1px solid var(--line)}
+.cgb h5{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px}
+.cgb div{display:flex;flex-direction:column;gap:7px}
+.cgb span{font-size:.8rem;color:var(--mut);display:flex;gap:9px;align-items:flex-start;line-height:1.4}
+.cgb span::before{content:"✓";font-weight:700;color:var(--cc);flex:none}
+.pdfwrap{padding:12px;margin-bottom:18px}
+.pdfwrap iframe{width:100%;height:min(1120px,150vw);border:none;border-radius:12px;background:#fff;display:block}
+.pdfwrap p{font-family:var(--mono);font-size:.72rem;color:var(--dim);text-align:center;margin-top:10px}
+.pdfwrap p a{color:var(--c1)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:1200px){.ag{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.ag{grid-template-columns:1fr}}
+.as{position:relative;padding:18px 18px 16px;border-radius:14px;background:var(--panel-inset);border:1px solid var(--line);overflow:hidden;transition:transform .25s var(--spring), border-color .25s ease, box-shadow .25s ease}
+.as::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ac);opacity:.8}
+.as:hover{transform:translateY(-3px);border-color:rgba(249,115,22,.45);box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+.as .ic{font-size:1.3rem;margin-bottom:8px}
+.as h5{font-family:var(--disp);font-size:.98rem;line-height:1.25;margin-bottom:7px;font-weight:700}
+.as p{font-size:.78rem;color:var(--mut);line-height:1.55}
+.as .tg{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.as .tg span{font-family:var(--mono);font-size:.6rem;font-weight:600;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--ac)}
+
+/* ===== PRINT ===== */
+@media print{
+  :root{--txt:#111;--mut:#333;--dim:#555;--line:#ccc;--line2:#bbb;--panel:#fff;--panel-inset:#fff;--panel-hero:#fff;--bg:#fff}
+  body{background:#fff;color:#111}
+  .aurora,.gridbg,nav,#prog,footer,#view-portfolio,.cvact,.cvtoggle,#modal,.pdfwrap,.job .tgl{display:none!important}
+  #view-cv{display:block!important;padding:0}
+  .card,.job,.cgb,.kpi,.as{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;color:#111}
+  .rv,.node{opacity:1!important;transform:none!important}
+  .gt,.cvstats .kpi b,.stat b{background:none;color:#111;-webkit-text-fill-color:#111;animation:none!important}
+  .cvside{position:static}.cvgrid{grid-template-columns:1fr}
+  .job li.mo{display:block!important}
+  .job,.cgb,.as{break-inside:avoid}
+  .path::after{width:100%}
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:480px){nav .logo span{display:none}.tabs button{padding:7px 11px}}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  nav{top:10px;width:calc(100% - 20px);justify-content:space-between;padding:5px 7px}
+  nav .logo{padding:5px 8px}
+  header.hero{padding:96px 0 50px;min-height:auto}
+  .hero .wrap{gap:34px}
+  .hero h1{font-size:2.35rem}
+  .hero p.lead{font-size:.96rem}
+  .btns .btn{flex:1 1 100%;justify-content:center}
+  .stats{grid-template-columns:repeat(3,1fr);gap:18px 10px}
+  .stat b{font-size:1.6rem}
+  .term pre{font-size:.7rem;min-height:300px;padding:16px}
+  section{padding:72px 0}
+  .sh{margin-bottom:34px}
+  .ft{padding:26px 20px}
+  .fv{padding:18px 14px}
+  .ft h3{font-size:1.5rem}
+  .sr{grid-template-columns:10px 1fr 54px;gap:8px}
+  .sr .ty,.sr svg{display:none}
+  .kpis{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .kpi{padding:9px}.kpi b{font-size:1.05rem}.kpi span{font-size:.55rem}
+  .formula{font-size:.7rem}
+  .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;border-radius:16px;padding:6px;margin-right:-18px;padding-right:18px;-webkit-overflow-scrolling:touch}
+  .filters button{white-space:nowrap}
+  .mb{padding:26px 20px;border-radius:18px}
+  .mb h3{font-size:1.6rem}
+  .contact{padding:44px 20px;border-radius:22px}
+  .roles span{font-size:.68rem}
+  .lane,.road{padding:22px 18px}
+  .quote{padding:60px 0}
+  .pc:hover,.step:hover,.pl:hover{transform:none}
+  #view-cv{padding-top:92px}.expc,.pathc,.certc,.aic{padding:20px 16px}.job{padding:16px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="aurora"><i></i><i></i><i></i></div><div class="gridbg"></div>
+
+<nav>
+  <a href="#top" class="logo" data-go="portfolio"><b></b><span>EREIII</span></a>
+  <div class="tabs" role="tablist"><button data-view="portfolio" class="on">Portfolio</button><button data-view="cv">Résumé</button></div>
+  <a href="#loop" class="l">Method</a><a href="#flagships" class="l">Flagships</a><a href="#systems" class="l">Systems</a><a href="#standards" class="l">Standards</a><a href="#ai" class="l">AI-native</a>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle light or dark metal theme" title="Switch Dark Graphite / Light Silver theme">☀</button>
+  <a href="#contact" class="cta">Hire me</a>
+</nav>
+
+<div id="view-portfolio">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="pill"><span class="pulse"></span>Open to Forward Deployed Engineer &amp; AI Product roles</div>
+      <h1>Embed with the problem.<br><span class="gt">Ship the system.</span></h1>
+      <div class="role mono">&gt; <b id="typed"></b><span class="caret"></span></div>
+      <p class="lead">I'm an <b>ICT Manager who never stopped building</b>. I sit with the people doing the work, map how it really runs, then design, secure, code and deploy the fix myself — <b>Go, TypeScript, Python, Firebase</b>. Fourteen production systems, fourteen departments, one engineer, no outside vendors.</p>
+      <div class="btns">
+        <a href="#flagships" class="btn pri">See the work →</a>
+        <a href="Earlmon_Elegado_III_CV_Public.pdf" class="btn" download>↓ Download CV</a>
+        <a href="https://github.com/earlelegado-ai" target="_blank" rel="noopener" class="btn">⌥ GitHub</a>
+        <a href="mailto:elegadoearlmon@gmail.com" class="btn">✉ Get in touch</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-n="14">0</b><span>Systems shipped</span></div>
+        <div class="stat"><b data-n="14">0</b><span>Departments served</span></div>
+        <div class="stat"><b data-n="4">0</b><span>Languages in prod</span></div>
+        <div class="stat"><b data-n="8" data-s="+">0</b><span>Years in tech</span></div>
+        <div class="stat"><b data-n="0">0</b><span>Outside vendors</span></div>
+      </div>
+    </div>
+    <div class="term rv" id="tilt">
+      <div class="bar"><i></i><i></i><i></i><span>deploy-loop — earlmon@field</span></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+</header>
+
+<div class="marq"><div id="marq"></div></div>
+
+<!-- METHOD -->
+<section id="loop">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">The forward-deployed loop</div>
+      <h2>Not tickets over a wall. <span class="gt">Closed loops with real users.</span></h2>
+      <p>Every system below ran the same five-beat loop. I'm the person in the room, the architect, the engineer and the one who gets the 7 a.m. message when it breaks — so feedback never gets lost in translation.</p>
+    </div>
+    <div class="loop">
+      <div class="card step rv"><div class="n">01</div><div class="ic">🧭</div><h4>Embed</h4><p>Shadow the people doing the work. Trace how a request actually travels — spreadsheets, chat threads, paper, tribal knowledge.</p><div class="ev">→ sales · R&amp;D · purchasing · CNC · HR</div></div>
+      <div class="card step rv"><div class="n">02</div><div class="ic">📐</div><h4>Frame</h4><p>Turn the mess into user stories, roles, stage-gates and an architecture doc stakeholders can react to before code exists.</p><div class="ev">→ PRDs · architecture blueprints · exec proposals</div></div>
+      <div class="card step rv"><div class="n">03</div><div class="ic">⚙️</div><h4>Build</h4><p>Ship a vertical slice fast with an AI-native toolchain, then harden: RBAC, audit logs, rules, tests, backups.</p><div class="ev">→ Go · TypeScript · Python · Firebase</div></div>
+      <div class="card step rv"><div class="n">04</div><div class="ic">🚀</div><h4>Deploy</h4><p>Production, not a demo. Hosting, secrets, installers, CI-style build scripts, runbooks — handed over so it keeps running.</p><div class="ev">→ Firebase · Docker · Traefik · Inno Setup</div></div>
+      <div class="card step rv"><div class="n">05</div><div class="ic">🔁</div><h4>Iterate</h4><p>Parallel-run against the legacy process, collect feedback, version it, publish a changelog. Treated as a product, not a project.</p><div class="ev">→ v1.0 → v2.5 releases · sign-off gates</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIPS -->
+<section id="flagships">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">Flagship case studies</div>
+      <h2>Three builds that <span class="gt">show the range.</span></h2>
+      <p>An infrastructure platform in Go, a forecasting &amp; MRP engine in Python, and a cost model validated to the last decimal. The demos are live — drag the sliders.</p>
+    </div>
+
+    <!-- INFRAPULSE -->
+    <div class="card flag rv">
+      <div class="ft">
+        <span class="tag hot">FLAGSHIP · INFRASTRUCTURE · PHASE 1 MVP</span>
+        <h3>InfraPulse</h3>
+        <p>An API-first infrastructure monitoring platform I designed to replace a legacy Windows/Perl monitoring suite — architected from day one to grow into a multi-tenant SaaS.</p>
+        <ul>
+          <li><b>Reverse-engineered the legacy install</b> — Perl-bundled executables and two Windows services talking through shared SQLite files with no API — then documented what to keep and what never to repeat.</li>
+          <li><b>One Go binary, many roles:</b> <span class="mono">api · scheduler · poller · rules · notify · migrate · all</span>. Pollers are the horizontal scale knob.</li>
+          <li><b>Transactional by design:</b> a sample, its evaluation, the alert and the email commit together or not at all — one PostgreSQL/TimescaleDB to operate.</li>
+          <li><b>Deterministic, unit-tested alert engine</b> with an explicit notification policy, outbox dispatch and grouped emails.</li>
+          <li><b>Live UI</b> over WebSocket via Postgres LISTEN/NOTIFY. Argon2id + JWT with rotating refresh tokens.</li>
+          <li><b>Ops-ready:</b> Docker Compose + Traefik HTTPS, one-command Linux installer, backup &amp; verify scripts, runbook, 8-part design docs and an admin manual.</li>
+        </ul>
+        <div class="chips"><span>Go</span><span>PostgreSQL</span><span>TimescaleDB</span><span>River queue</span><span>React + TS</span><span>TanStack</span><span>ECharts</span><span>Docker</span><span>Traefik</span></div>
+      </div>
+      <div class="fv">
+        <div class="cap"><span>LIVE DEMO · synthetic sensors</span><span class="live">streaming</span></div>
+        <div class="dash">
+          <div class="top"><b>Infrastructure overview</b><div class="kp"><span class="u" id="kUp">6 up</span><span class="dn" id="kDn">0 down</span><span id="kAl">0 alerts</span></div></div>
+          <div class="sens" id="sens"></div>
+          <div class="feed" id="feed"></div>
+        </div>
+        <div class="cap"><span>HOW A CHECK FLOWS</span><span>every hop transactional</span></div>
+        <div class="arch">
+          <svg viewBox="0 0 760 250" id="archsvg">
+            <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="#64748b"/></marker></defs>
+            <g stroke="#475569" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+              <path id="p1" d="M110 122H148"/><path id="p2" d="M250 122H298"/><path id="p3" d="M420 100L468 44"/><path id="p4" d="M420 122H468"/><path id="p5" d="M420 146L468 202"/><path id="p6" d="M580 122H638"/><path id="p7" d="M580 202H638"/>
+            </g>
+            <g>
+              <rect x="10" y="100" width="100" height="44" rx="10" fill="#171b24" stroke="#f97316"/><text class="t" x="60" y="119" text-anchor="middle">Scheduler</text><text x="60" y="133" text-anchor="middle" font-size="8">leader-elected</text>
+              <rect x="150" y="100" width="100" height="44" rx="10" fill="#171b24" stroke="#f97316"/><text class="t" x="200" y="119" text-anchor="middle">Pollers ×N</text><text x="200" y="133" text-anchor="middle" font-size="8">PING·TCP·DNS·HTTP</text>
+              <rect x="300" y="82" width="120" height="82" rx="12" fill="#1e1c24" stroke="#cbd5e1"/><text class="t" x="360" y="108" text-anchor="middle">PostgreSQL</text><text class="t" x="360" y="122" text-anchor="middle">+ TimescaleDB</text><text x="360" y="141" text-anchor="middle" font-size="8">config·metrics</text><text x="360" y="152" text-anchor="middle" font-size="8">queue·outbox</text>
+              <rect x="470" y="20" width="110" height="44" rx="10" fill="#171b24" stroke="#fb923c"/><text class="t" x="525" y="39" text-anchor="middle">Rules engine</text><text x="525" y="53" text-anchor="middle" font-size="8">deterministic</text>
+              <rect x="470" y="100" width="110" height="44" rx="10" fill="#171b24" stroke="#10b981"/><text class="t" x="525" y="119" text-anchor="middle">API + WS</text><text x="525" y="133" text-anchor="middle" font-size="8">pg_notify</text>
+              <rect x="470" y="180" width="110" height="44" rx="10" fill="#171b24" stroke="#f59e0b"/><text class="t" x="525" y="199" text-anchor="middle">Notify</text><text x="525" y="213" text-anchor="middle" font-size="8">outbox → SMTP</text>
+              <rect x="640" y="100" width="100" height="44" rx="10" fill="#171b24" stroke="#10b981"/><text class="t" x="690" y="126" text-anchor="middle">Browser</text>
+              <rect x="640" y="180" width="100" height="44" rx="10" fill="#171b24" stroke="#f59e0b"/><text class="t" x="690" y="206" text-anchor="middle">Inbox</text>
+            </g>
+            <g fill="#f97316">
+              <circle r="3.2"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+              <circle r="3.2"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+              <circle r="3.2" fill="#fb923c"><animateMotion dur="1.6s" begin="1s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+              <circle r="3.2" fill="#10b981"><animateMotion dur="1.6s" begin="1s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+              <circle r="3.2" fill="#f59e0b"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+              <circle r="3.2" fill="#10b981"><animateMotion dur="1.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+              <circle r="3.2" fill="#f59e0b"><animateMotion dur="1.2s" begin="1.9s" repeatCount="indefinite"><mpath href="#p7"/></animateMotion></circle>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORECAST -->
+    <div class="card flag rev rv">
+      <div class="ft">
+        <span class="tag hot">FLAGSHIP · DATA PRODUCT · DESKTOP</span>
+        <h3>Forecast Analyzer</h3>
+        <p>A Windows desktop app that turns quarterly sales forecast workbooks into demand projections and a purchasing plan — so raw-material buying is driven by a model, not a gut feel.</p>
+        <ul>
+          <li><b>Executive dashboard:</b> volume vs. forecast achievement, next-half projected demand, top growing and declining accounts.</li>
+          <li><b>Per-product time-series</b> (three years of actuals vs. next-year forecast) with a shaded <b>safety-buffer band</b>.</li>
+          <li><b>Purchasing &amp; MRP center:</b> aggregates raw-material volume across accounts, adjustable buffer, <b>one-click styled Excel export</b> for supply chain.</li>
+          <li><b>Ingestion hub:</b> drag in quarterly workbooks — schema detection, cleaning and recalculation happen automatically.</li>
+          <li><b>Model calibration for non-engineers:</b> multi-year weights, trend-dampening factor, growth clamp, service-level Z-score.</li>
+          <li><b>Real software delivery:</b> PyInstaller bundle + Inno Setup installer; local SQLite survives upgrades.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>PySide6</span><span>SQLite</span><span>openpyxl</span><span>PyInstaller</span><span>Inno Setup</span></div>
+      </div>
+      <div class="fv">
+        <div class="cap"><span>INTERACTIVE · illustrative model, synthetic data</span><span>tonnes / quarter</span></div>
+        <div class="kpis">
+          <div class="kpi"><span>H1 next yr projected</span><b id="fk1">—</b></div>
+          <div class="kpi"><span>Order qty w/ buffer</span><b id="fk2">—</b></div>
+          <div class="kpi"><span>vs same half, this yr</span><b id="fk3" class="up">—</b></div>
+        </div>
+        <div class="chart" id="fchart"><svg id="fsvg" viewBox="0 0 640 270"></svg><div class="tip" id="ftip"></div></div>
+        <div class="ctl">
+          <div><label>Recency weight <b id="v1"></b></label><input type="range" id="s1" min="34" max="80" value="55"></div>
+          <div><label>Trend dampening γ <b id="v2"></b></label><input type="range" id="s2" min="0" max="100" value="60"></div>
+          <div><label>Safety buffer <b id="v3"></b></label><input type="range" id="s3" min="0" max="25" value="10"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PFC -->
+    <div class="card flag rv">
+      <div class="ft">
+        <span class="tag hot">FLAGSHIP · COST MODEL · DESKTOP</span>
+        <h3>PFC Calculator</h3>
+        <p>A projected-firm-cost calculator for raw-material pricing that replaced two sprawling workbooks — with a migration engine that collates years of messy price history.</p>
+        <ul>
+          <li><b>Validated against the source workbooks:</b> all 205 items across all 3 periods match exactly.</li>
+          <li><b>Smart migration:</b> mixes Excel, CSV and shared data packages; auto-detects columns and group; <b>conflict rules</b> — recorded price beats carried-forward, newest file wins — and every disagreement is listed before anything is written.</li>
+          <li><b>Seven focused tabs:</b> overview, migrate, price history, projected cost, quick check, live formulation walk-through, settings.</li>
+          <li><b>Distribution without IT:</b> per-user installer, no admin rights, upgrades in place, user data untouched on reinstall.</li>
+        </ul>
+        <div class="chips"><span>Python</span><span>PySide6</span><span>SQLite</span><span>openpyxl</span><span>Inno Setup</span></div>
+      </div>
+      <div class="fv">
+        <div class="cap"><span>INTERACTIVE · the real formula, synthetic prices</span><span>₱ / kg</span></div>
+        <div class="seg" id="pitems"></div>
+        <div class="chart"><svg id="psvg" viewBox="0 0 640 210"></svg></div>
+        <div class="formula" id="pform"></div>
+        <div class="ctl" style="grid-template-columns:1fr 1fr">
+          <div><label>Horizon</label><div class="seg" id="pper"><button data-m="3" class="on">3 mo</button><button data-m="6">6 mo</button><button data-m="12">12 mo</button></div></div>
+          <div><label>Allotment <b id="pv"></b></label><input type="range" id="ps" min="0" max="100" value="30"></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>12-mo average</span><b id="pk1">—</b></div>
+          <div class="kpi"><span>Price movement</span><b id="pk2">—</b></div>
+          <div class="kpi"><span>Projected cost</span><b id="pk3" class="up">—</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS -->
+<section id="systems">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">Systems in production</div>
+      <h2>Eleven more, <span class="gt">each owned end to end.</span></h2>
+      <p>Workflow platforms, field PWAs, and ERP analytics tools that replaced spreadsheets, chat threads, and manual reports across 14 departments. Click any card for the case file. Previews use synthetic data — employer and business details are withheld.</p>
+    </div>
+    <div class="filters rv" id="filters"></div>
+    <div class="pg" id="pg"></div>
+  </div>
+</section>
+
+<!-- STANDARDS -->
+<section id="standards">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">Engineering standards</div>
+      <h2>Built to still be running <span class="gt">in five years.</span></h2>
+      <p>Forward-deployed work fails when the engineer leaves and nobody can keep it alive. I wrote a reliability and sustainability framework that every portal is measured against — the difference between a hack and a platform.</p>
+    </div>
+    <div class="pil">
+      <div class="card pl rv"><div class="em">🗄️</div><h4>Data protection &amp; DR</h4><ul><li>Point-in-time recovery on production databases</li><li>Scheduled exports to cold storage</li><li>Restore drills, not just backups</li></ul></div>
+      <div class="card pl rv"><div class="em">🔐</div><h4>Security &amp; IAM</h4><ul><li>Granular database security rules</li><li>Storage bucket restrictions</li><li>RBAC &amp; least privilege</li></ul></div>
+      <div class="card pl rv"><div class="em">🧊</div><h4>Build &amp; dependency freeze</h4><ul><li>Committed lockfiles</li><li>Pinned runtime versions</li><li>Reproducible build scripts</li></ul></div>
+      <div class="card pl rv"><div class="em">💸</div><h4>Query &amp; cost guardrails</h4><ul><li>Pagination and query caps</li><li>Composite index audits</li><li>Budget &amp; usage alerting</li></ul></div>
+      <div class="card pl rv"><div class="em">🧬</div><h4>Schema &amp; code governance</h4><ul><li>Typed data models &amp; contracts</li><li>Architecture map &amp; ERD kept in sync</li><li>Centralised error logging</li></ul></div>
+    </div>
+    <p class="note rv">Authored as a 3–5 year operating standard with a milestone roadmap — applied progressively across the portfolio.</p>
+  </div>
+</section>
+
+<!-- AI NATIVE -->
+<section id="ai">
+  <div class="wrap">
+    <div class="sh rv">
+      <div class="eyebrow">AI-native builder · product mindset</div>
+      <h2>I use AI agents like a <span class="gt">force multiplier,</span> and PM discipline like a compass.</h2>
+      <p>Speed without direction just creates faster mess. My workflow pairs agentic coding tools with the product habits that decide what's worth building.</p>
+    </div>
+    <div class="ai">
+      <div class="card lane rv">
+        <div class="ln"><div class="dt">01</div><div><h4>Spec in the second brain</h4><p>Problem, roles, flows and decisions written up in an Obsidian vault first — the context every agent session starts from.</p></div></div>
+        <div class="ln"><div class="dt">02</div><div><h4>Agent-driven build</h4><p>Antigravity IDE/CLI and Claude Code scaffold and refactor at speed; I own architecture, review and security.</p></div></div>
+        <div class="ln"><div class="dt">03</div><div><h4>Verify like a skeptic</h4><p>QA checklists, role-by-role test scripts, validators against legacy outputs — results compared to the source of truth.</p></div></div>
+        <div class="ln"><div class="dt">04</div><div><h4>Ship &amp; learn</h4><p>Firebase / Docker deployment, GitHub history, release notes, then back to the users for the next loop.</p></div></div>
+        <div class="tools"><span>Antigravity IDE / CLI</span><span>Claude Code</span><span>VS Code</span><span>Obsidian</span><span>GitHub</span><span>Google AI Studio</span><span>Prompt engineering</span><span>Looker Studio</span></div>
+      </div>
+      <div class="card road rv">
+        <div class="eyebrow">Product thinking in the wild</div>
+        <h4 style="margin-top:10px">Stage-gated roadmap for a product-management suite</h4>
+        <p style="color:var(--mut);font-size:.84rem;margin-top:6px">Instead of waiting on a big-bang ERP integration, I sequenced by immediate value:</p>
+        <div class="rd">
+          <div class="rp a"><b>P1</b><div><em>Centralised SKU &amp; spec database</em><span>Kill the hunt through scattered drives — the quick win.</span></div></div>
+          <div class="rp b"><b>P2</b><div><em>NPD &amp; rework lifecycle tracker + escalation desk</em><span>Stage-gates, milestones, cross-department resolution.</span></div></div>
+          <div class="rp c"><b>P3</b><div><em>Portfolio rationalisation &amp; market intel</em><span>Active / slow-moving / obsolete lifecycle and competitor logs.</span></div></div>
+        </div>
+        <p style="color:var(--dim);font-size:.74rem;margin-top:16px;font-family:var(--mono)">+ versioned changelogs · exec proposals · pilot-before-rollout sign-offs</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote wrap rv"><p>Self-taught, tutorial by tutorial, <span class="gt">failed build by failed build</span> — and still hungry for the next thing I don't know how to do yet.</p><small>I plan to keep using what I learn, especially in AI, to make real work better for real people.</small></div>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact rv">
+      <div class="eyebrow">Let's deploy something</div>
+      <h2>Looking for someone who <span class="gt">lives with the problem?</span></h2>
+      <p>I'm moving from running ICT into hands-on, customer-facing engineering and product — where embedding with users and shipping end-to-end is the job.</p>
+      <div class="roles"><span>Forward Deployed Engineer</span><span>AI Product Manager</span><span>Solutions / Systems Architect</span><span>Head of Product / Engineering</span></div>
+      <div class="btns">
+        <a class="btn pri" href="mailto:elegadoearlmon@gmail.com">✉ elegadoearlmon@gmail.com</a>
+        <a class="btn" href="https://github.com/earlelegado-ai" target="_blank" rel="noopener">⌥ GitHub</a>
+        <a class="btn" href="Earlmon_Elegado_III_CV_Public.pdf" download>↓ Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /view-portfolio -->
+
+<div id="view-cv" hidden>
+  <div class="wrap">
+    <div class="card cvhead rv">
+      <div class="av"><span>EE</span></div>
+      <div>
+        <div class="eyebrow">Résumé · updated Dec 2026</div>
+        <h1>Earlmon R. Elegado III</h1>
+        <div class="ttl">ICT Manager · Systems Architecture · Forward Deployed Builder</div>
+        <div class="meta"><span>📍 Muntinlupa City, Philippines</span><span>✉ elegadoearlmon@gmail.com</span><span>⌥ github.com/earlelegado-ai</span><span>🟢 Open to Forward Deployed Engineer &amp; AI Product roles</span></div>
+      </div>
+      <div class="cvact">
+        <a class="btn pri" href="Earlmon_Elegado_III_CV_Public.pdf" download>↓ Download PDF</a>
+        <button class="btn" id="printCv">⎙ Print / Save PDF</button>
+        <button class="btn" id="copyMail">✉ Copy email</button>
+      </div>
+    </div>
+
+    <div class="cvstats rv">
+      <div class="card kpi"><span>Years in tech</span><b data-n="8" data-s="+">0</b></div>
+      <div class="card kpi"><span>Systems shipped</span><b data-n="14">0</b></div>
+      <div class="card kpi"><span>Certifications</span><b data-n="15">0</b></div>
+      <div class="card kpi"><span>Departments served</span><b data-n="14">0</b></div>
+    </div>
+
+    <div class="cvtoggle"><button class="on" data-cvm="int">Interactive</button><button data-cvm="pdf">PDF layout</button></div>
+
+    <div id="cvpdf" class="card pdfwrap" hidden>
+      <iframe src="Earlmon_Elegado_III_CV_Public.pdf#view=FitH" title="Résumé PDF"></iframe>
+      <p>Can't see the document? <a href="Earlmon_Elegado_III_CV_Public.pdf" target="_blank" rel="noopener">Open the PDF</a></p>
+    </div>
+
+    <div class="cvgrid" id="cvint">
+      <aside class="cvside">
+        <div class="card cvbox rv"><h4>Profile</h4><p>ICT Manager and hands-on systems architect with 8+ years across support engineering, low-code and software engineering, and IT leadership. I embed with business teams, then design, secure, build and deploy production systems end to end — fourteen shipped across sales, R&amp;D, purchasing, credit &amp; collection, HR, governance and regulatory.</p></div>
+        <div class="card cvbox rv"><h4>Skills &amp; tools</h4><div id="skills"></div></div>
+        <div class="card cvbox rv edu"><h4>Education</h4><b>San Sebastian College – Recoletos de Manila</b><span>Bachelor of Science in Information Technology (BSIT)<br>2012 – 2018</span></div>
+        <div class="card cvbox rv"><h4>Management tools</h4><div class="chips"><span>Google AI Studio</span><span>Google Workspace</span><span>Trello Kanban</span><span>JIRA</span><span>Looker Studio</span></div></div>
+      </aside>
+      <div class="cvmain">
+        <div class="card pathc rv"><h3>Career path</h3><p>From student ambassador to support engineer, low-code developer, research scientist — and now ICT leader who still ships code.</p>
+          <div class="pscroll"><div class="path" id="path"></div></div></div>
+        <div class="card expc rv"><h3>Experience</h3><div class="tl" id="tl"></div></div>
+        <div class="card aic rv"><h3>AI &amp; intelligent systems</h3><p>Skills proven by systems I've actually built and shipped — not just courses.</p><div class="ag" id="aisk"></div></div>
+        <div class="card certc rv"><h3>Certifications</h3><p>Fifteen credentials across delivery, AI/ML and engineering platforms.</p><div class="cg" id="certs"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Earlmon R. Elegado III · ICT Manager &amp; Systems Architect · Muntinlupa City, Philippines<br>
+  Employer and business data withheld for privacy · UI previews recreated with synthetic data · Updated December 2026
+</footer>
+
+<div id="modal"><div class="mb" id="mbody"></div></div>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- theme toggle (CIS Dark Graphite <-> Light Brushed Silver) ---------- */
+(()=>{
+  const btn=$('#themeToggle');
+  const sync=()=>{
+    const isLight=document.documentElement.getAttribute('data-theme')==='light';
+    btn.textContent=isLight?'☾':'☀';
+    btn.title=isLight?'Switch to Dark Graphite Metal theme':'Switch to Light Brushed Silver theme';
+  };
+  btn.addEventListener('click',()=>{
+    const isLight=document.documentElement.getAttribute('data-theme')==='light';
+    if(isLight){
+      document.documentElement.removeAttribute('data-theme');
+      try{localStorage.setItem('ere-portfolio-theme','dark')}catch(_){}
+    }else{
+      document.documentElement.setAttribute('data-theme','light');
+      try{localStorage.setItem('ere-portfolio-theme','light')}catch(_){}
+    }
+    sync();
+  });
+  sync();
+})();
+
+/* progress + nav highlight */
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  $('#prog').style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  if(document.body.dataset.view==='cv')return;
+  let cur='';$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  $$('nav a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';let t0=null;
+  const f=t=>{t0=t0||t;const p=Math.min((t-t0)/1300,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);cio.unobserve(el)}),{threshold:.6});
+$$('[data-n]').forEach(el=>cio.observe(el));
+
+/* typed roles */
+(()=>{const w=['Forward Deployed Engineer','AI Product Manager','Systems Architect','Full-stack builder · ICT leader'];let i=0,j=0,del=false;const el=$('#typed');
+  (function tick(){const s=w[i];el.textContent=s.slice(0,j);if(!del&&j===s.length){del=true;return setTimeout(tick,1700)}
+   if(del&&j===0){del=false;i=(i+1)%w.length}j+=del?-1:1;setTimeout(tick,del?28:62)})()})();
+
+/* marquee */
+$('#marq').innerHTML=(()=>{const t=['Go','TypeScript','Python','SQL','React 19','Next.js 16','Vite','PostgreSQL','TimescaleDB','Firebase / Firestore','Cloud Functions','FCM Web Push','PWA & Geofencing','Docker','Traefik','PySide6','Antigravity IDE','Claude Code','Obsidian','GitHub','Prompt engineering','RBAC & audit logs'];
+  const s='<span>'+t.join('</span><span>')+'</span>';return s+s})();
+
+/* hero terminal */
+(()=>{const L=[
+ ['<span class="p">$</span> embed --with sales,rnd,purchasing,cnc,hr,mancom'],
+ ['<span class="d">  ↳ shadowing real workflows… spreadsheets, MOMs, field routes</span>'],
+ ['<span class="ok">✓</span> pain points mapped to user stories + 14 dept roles'],
+ ['<span class="p">$</span> design --rbac --audit-log --geofence --stage-gates'],
+ ['<span class="ok">✓</span> architecture blueprint reviewed with stakeholders'],
+ ['<span class="p">$</span> build --stack <span class="k">go,typescript,python,firebase</span>'],
+ ['<span class="d">  ↳ vertical slice → harden → validate vs ERP &amp; legacy output</span>'],
+ ['<span class="ok">✓</span> 14 production systems live · zero outside vendors'],
+ ['<span class="p">$</span> deploy --prod --pwa --runbook --handover'],
+ ['<span class="ok">✓</span> live. teams onboarded. <span class="a">feedback loop open</span>'],
+ ['<span class="p">$</span> iterate <span class="d">--forever</span><span class="caret"></span>']];
+ const pre=$('#term');let n=0;
+ (function next(){if(n>=L.length){return setTimeout(()=>{pre.innerHTML='';n=0;next()},4200)}
+   pre.innerHTML+=L[n++][0]+'\n';setTimeout(next,n%3===0?900:520)})();})();
+
+/* hero tilt */
+(()=>{const t=$('#tilt');if(!t||matchMedia('(pointer:coarse)').matches)return;
+  t.parentElement.addEventListener('mousemove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`});
+  t.parentElement.addEventListener('mouseleave',()=>t.style.transform='');t.style.transition='transform .25s'})();
+
+/* ---------- InfraPulse live demo ---------- */
+(()=>{
+ const S=[['core-router','PING',2,8],['app-server-01','HTTP',38,90],['db-primary','TCP 5432',4,14],['dns-resolver','DNS',9,24],['mail-relay','TCP 587',22,60],['erp-gateway','HTTP',55,140]]
+  .map(([n,t,lo,hi])=>({n,t,lo,hi,v:(lo+hi)/2,h:Array.from({length:24},()=>(lo+hi)/2+(Math.random()-.5)*(hi-lo)*.4),down:false}));
+ const root=$('#sens'),feed=$('#feed');let alerts=0;
+ const log=(m,c)=>{const d=document.createElement('div');d.className='e '+(c||'');d.textContent=new Date().toLocaleTimeString([], {hour12:false})+'  '+m;feed.prepend(d);while(feed.children.length>6)feed.lastChild.remove()};
+ const spark=s=>{const mx=Math.max(...s.h),mn=Math.min(...s.h),r=mx-mn||1;const pts=s.h.map((v,i)=>(i/(s.h.length-1)*100).toFixed(1)+','+(22-((v-mn)/r)*18-2).toFixed(1)).join(' ');
+   return `<svg viewBox="0 0 100 24" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${s.down?'#ef4444':'#f97316'}" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>`};
+ const draw=()=>{root.innerHTML=S.map(s=>`<div class="sr ${s.down?'down':''}"><span class="dot"></span><span class="nm">${s.n}</span><span class="ty">${s.t}</span>${spark(s)}<span class="ms">${s.down?'timeout':Math.round(s.v)+' ms'}</span></div>`).join('');
+   const d=S.filter(s=>s.down).length;$('#kUp').textContent=(S.length-d)+' up';$('#kDn').textContent=d+' down';$('#kAl').textContent=alerts+' alerts'};
+ const step=()=>{S.forEach(s=>{if(s.down)return;s.v=clamp(s.v+(Math.random()-.5)*(s.hi-s.lo)*.35,s.lo,s.hi);s.h.push(s.v);s.h.shift()});draw()};
+ log('scheduler: 6 due checks enqueued');draw();setInterval(step,1300);
+ const incident=()=>{const s=S[Math.floor(Math.random()*S.length)];if(s.down)return;s.down=true;alerts++;
+   log('ALERT '+s.n+' DOWN → grouped → email queued','al');draw();
+   setTimeout(()=>{s.down=false;s.v=(s.lo+s.hi)/2;log('RECOVERED '+s.n+' → resolved mail sent','ok');draw()},5200)};
+ setTimeout(incident,4000);setInterval(incident,13000);
+})();
+
+/* ---------- Forecast demo ---------- */
+(()=>{
+ const A={2024:[118,126,140,152],2025:[127,139,151,166],2026:[141,153,168,null]};
+ const q=['Q1','Q2','Q3','Q4'];const svg=$('#fsvg'),tip=$('#ftip'),box=$('#fchart');
+ const W=640,H=270,pl=34,pr=10,pt=14,pb=26;
+ function model(){
+  const r=+$('#s1').value/100,g=+$('#s2').value/100,buf=+$('#s3').value/100;
+  $('#v1').textContent=Math.round(r*100)+'%';$('#v2').textContent=g.toFixed(2);$('#v3').textContent='+'+Math.round(buf*100)+'%';
+  const yoy=(A[2026].slice(0,3).reduce((a,b)=>a+b,0))/(A[2025].slice(0,3).reduce((a,b)=>a+b,0))-1;
+  const gr=clamp(yoy*g*2,-.25,.25);
+  const fc=(Y,qi)=>{const ws={2026:r,2025:(1-r)*.6,2024:(1-r)*.4};let sw=0,sv=0,sy=0;
+    for(const y of [2024,2025,2026]){const v=A[y][qi];if(v==null)continue;sw+=ws[y];sv+=ws[y]*v;sy+=ws[y]*y}
+    const base=sv/sw,ay=sy/sw;return base*Math.pow(1+gr,Y-ay)};
+  const pts=[];for(const y of [2024,2025,2026])for(let i=0;i<4;i++)if(A[y][i]!=null)pts.push({y,i,a:A[y][i],l:q[i]+"'"+String(y).slice(2)});
+  [[2026,3],[2027,0],[2027,1],[2027,2],[2027,3]].forEach(([y,i])=>pts.push({y,i,a:null,f:fc(y,i),l:q[i]+"'"+String(y).slice(2)}));
+  return {pts,buf,gr};
+ }
+ function draw(){
+  const {pts,buf}=model();const n=pts.length;const ymax=Math.max(...pts.map(p=>(p.a??p.f*(1+buf))))*1.08,ymin=90;
+  const x=i=>pl+i*(W-pl-pr)/(n-1),y=v=>pt+(1-(v-ymin)/(ymax-ymin))*(H-pt-pb);
+  let s='';for(let k=0;k<5;k++){const v=ymin+(ymax-ymin)*k/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(148,163,184,.12)"/><text x="${pl-6}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`}
+  const act=pts.map((p,i)=>p.a!=null?[x(i),y(p.a)]:null).filter(Boolean);
+  const fi=pts.findIndex(p=>p.a==null);const lastA=pts[fi-1];
+  const fpts=[[x(fi-1),y(lastA.a)],...pts.slice(fi).map((p,k)=>[x(fi+k),y(p.f)])];
+  const bpts=[[x(fi-1),y(lastA.a)],...pts.slice(fi).map((p,k)=>[x(fi+k),y(p.f*(1+buf))])];
+  const poly=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  s+=`<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#cbd5e1" stop-opacity=".28"/><stop offset="1" stop-color="#cbd5e1" stop-opacity="0"/></linearGradient></defs>`;
+  s+=`<rect x="${x(fi-1)}" y="${pt}" width="${W-pr-x(fi-1)}" height="${H-pt-pb}" fill="rgba(249,115,22,.07)"/><text x="${x(fi-1)+6}" y="${pt+10}" fill="#fb923c">FORECAST</text>`;
+  s+=`<polygon points="${poly(act)} ${x(fi-1)},${H-pb} ${pl},${H-pb}" fill="url(#ga)"/>`;
+  s+=`<polygon points="${poly(fpts)} ${poly(bpts.slice().reverse())}" fill="rgba(249,115,22,.18)" stroke="rgba(251,146,60,.45)" stroke-dasharray="3 3"/>`;
+  s+=`<polyline points="${poly(act)}" fill="none" stroke="#e2e8f0" stroke-width="2.2"/>`;
+  s+=`<polyline points="${poly(fpts)}" fill="none" stroke="#f97316" stroke-width="2.3" stroke-dasharray="6 4"/>`;
+  act.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#e2e8f0"/>`);
+  fpts.slice(1).forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#f97316"/>`);
+  pts.forEach((p,i)=>{if(i%2===0||i===n-1)s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${p.l}</text>`});
+  s+=`<line id="fcur" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="rgba(255,255,255,.3)" opacity="0"/>`;
+  svg.innerHTML=s;svg._d={pts,x,buf,y};
+  const h1=pts.filter(p=>p.y===2027&&p.i<2).reduce((a,p)=>a+p.f,0),h26=A[2026][0]+A[2026][1];
+  $('#fk1').textContent=Math.round(h1)+' t';$('#fk2').textContent=Math.round(h1*(1+buf))+' t';
+  const d=(h1/h26-1)*100;$('#fk3').textContent=(d>=0?'+':'')+d.toFixed(1)+'%';
+ }
+ svg.style.touchAction='pan-y';svg.addEventListener('pointermove',e=>{const d=svg._d,r=svg.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*W;let b=0,bd=1e9;
+   d.pts.forEach((p,i)=>{const dd=Math.abs(d.x(i)-mx);if(dd<bd){bd=dd;b=i}});const p=d.pts[b];
+   const c=svg.querySelector('#fcur');c.setAttribute('x1',d.x(b));c.setAttribute('x2',d.x(b));c.setAttribute('opacity',1);
+   tip.innerHTML=p.a!=null?`${p.l} · actual <b style="color:#e2e8f0">${p.a} t</b>`:`${p.l} · forecast <b style="color:#f97316">${p.f.toFixed(0)} t</b><br>w/ buffer <b style="color:#fdba74">${(p.f*(1+d.buf)).toFixed(0)} t</b>`;
+   const br=box.getBoundingClientRect();tip.style.left=clamp(e.clientX-br.left+12,0,br.width-150)+'px';tip.style.top=(e.clientY-br.top-50)+'px';tip.style.opacity=1});
+ svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;const c=svg.querySelector('#fcur');c&&c.setAttribute('opacity',0)});
+ ['s1','s2','s3'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+})();
+
+/* ---------- PFC demo ---------- */
+(()=>{
+ const items=[
+  {n:'Item A',t:'stable',p:[102,103,101,104,102,103,105,104,103,102,104,103]},
+  {n:'Item B',t:'volatile',p:[88,92,97,101,99,108,112,106,115,120,111,118]},
+  {n:'Item C',t:'flat',p:[56,56,56,56,56,56,56,56,56,56,56,56]}];
+ let cur=0,per=3;const svg=$('#psvg');
+ $('#pitems').innerHTML=items.map((it,i)=>`<button data-i="${i}" class="${i?'':'on'}">${it.n} · ${it.t}</button>`).join('');
+ function draw(){
+  const it=items[cur],p=it.p,avg=p.reduce((a,b)=>a+b,0)/12,sd=Math.sqrt(p.reduce((a,b)=>a+(b-avg)**2,0)/11),mv=sd/avg;
+  const seg=mv<.001?'none':mv>=.05?'fast':'stable',lab={none:'No movement',fast:'Fast',stable:'Stable'}[seg];
+  const al=+$('#ps').value/10;$('#pv').textContent=al.toFixed(1)+'%';
+  const proj=avg*(1+al/100);
+  const W=640,H=210,pl=36,pb=22,pt=10,mn=Math.min(...p,avg)*.9,mx=Math.max(...p,avg)*1.06;
+  const bw=(W-pl-10)/12,y=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);
+  let s='';p.forEach((v,i)=>{s+=`<rect x="${pl+i*bw+6}" y="${y(v)}" width="${bw-12}" height="${H-pb-y(v)}" rx="4" fill="${seg==='fast'?'rgba(239,68,68,.75)':'rgba(249,115,22,.72)'}"/><text x="${pl+i*bw+bw/2}" y="${H-7}" text-anchor="middle">${['J','F','M','A','M','J','J','A','S','O','N','D'][i]}</text>`});
+  s+=`<line x1="${pl}" x2="${W-6}" y1="${y(avg)}" y2="${y(avg)}" stroke="#cbd5e1" stroke-dasharray="5 4"/><text x="${W-8}" y="${y(avg)-5}" text-anchor="end" fill="#cbd5e1">12-mo avg ${avg.toFixed(2)}</text>`;
+  s+=`<line x1="${pl}" x2="${W-6}" y1="${y(proj)}" y2="${y(proj)}" stroke="#fb923c" stroke-width="1.6"/><text x="${pl+4}" y="${y(proj)-5}" fill="#fb923c">projected ${proj.toFixed(2)}</text>`;
+  svg.innerHTML=s;
+  $('#pform').innerHTML=`Projected = <b>${avg.toFixed(2)}</b> × (1 + <b>${al.toFixed(1)}%</b>) = <b>₱${proj.toFixed(2)}</b> / kg · <span class="badge ${seg}">${lab}</span> · ${per}-month horizon`;
+  $('#pk1').textContent='₱'+avg.toFixed(2);$('#pk2').innerHTML=(mv*100).toFixed(2)+'%';$('#pk3').textContent='₱'+proj.toFixed(2);
+ }
+ $('#pitems').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;$$('#pitems button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ $('#pper').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=+b.dataset.m;$('#ps').value={3:30,6:50,12:70}[per];$$('#pper button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+ $('#ps').addEventListener('input',draw);draw();
+})();
+
+/* ---------- Systems grid (11 systems — including MANCOM Kanban Suite v2.5, Flat Forecast Analyzer & CNC Portal) ---------- */
+const P=[
+ {id:'mancom',cat:'Governance',ac:'#f97316',fresh:1,k:'Enterprise Kanban & MANCOM Suite · v2.5',n:'MANCOM & Kanban Board Suite',v:'kanban',
+  d:'14-department Kanban workspaces, automated MOM Reader parser, personal routine boards, inline approvals and executive mind-map.',imp:'Shipped v1.0 → v2.5 across 14 departments with offline-cached instant loads.',
+  prob:'Strategic MANCOM agendas, departmental tasks, meeting minutes and recurring operational routines lived in disconnected Trello boards, spreadsheets and email chains.',
+  sol:'A unified, role-governed Kanban & Knowledge Base suite spanning 14 departments plus a consolidated executive board and automated Minutes-of-Meeting card generator.',
+  built:[
+    'MOM Reader parser: paste Minutes of Meeting or upload .txt — automatically converts agenda topics into cards, action lines into checklists, and extracts owners (@name / Owner:) and due dates for review before commit',
+    '14 isolated department workspaces (ICT, R&D, HR, Sales, Purchasing, Operations, QA, Regulatory & more), each with its own Kanban board and Knowledge Base, plus an Executive Department Board & Mind Map',
+    'Personal boards with custom columns, account-synced column ordering, collapsible strips (“My columns only”), and automated Daily / Weekly / Monthly routine cycles that reset with fresh checklists on each due period',
+    'Inline For Review / For Approval sign-off workflow (review, approve, return-with-comment) with KPI timestamps, Week/Month/Quarter/Year completion analytics and carryover tracking',
+    'Ctrl + K global command search, offline-cached instant load, role-based Firestore security rules, audit logs and mock ↔ live data-service toggle'
+  ],
+  st:['Next.js 16','React 19','Tailwind 4','Firebase Auth','Firestore','Offline Cache']},
+ {id:'flatfc',cat:'Sales & Marketing',ac:'#fb923c',fresh:1,k:'ERP forecasting & AE remark intelligence',n:'Flat Forecast Analyzer',v:'flatfc',
+  d:'Parses ERP volume/invoice PDFs & Excel workbooks into SQLite, classifies Sales AE remarks by intent, and runs 2027 projections with F5 presentation mode.',imp:'13 analytical views + built-in F5 slide presentation & live laser pointer.',
+  prob:'Annual sales planning required manually reconciling ERP PDF exports (volume, top invoices, top items) against hundreds of free-text Sales AE remarks scattered across quarterly forecast workbooks.',
+  sol:'A local-first PySide6 desktop analytics suite that ingests raw ERP PDFs and Excel sheets, classifies free-text AE remarks into structured forecast actions, and drives multi-method annual planning.',
+  built:[
+    'Automated ERP PDF & Excel ingestion (Customer by Volume, Top Invoices, Top Items, quarterly forecast workbooks) into a local SQLite analytical store with partial-quarter awareness',
+    'Rule-based Sales AE Remark Intent Classifier: parses free-text comments (“follow actual sales”, “Zero FC – lost”, “3,000 kgs/month”, code transfers) into 9 actionable intents with automatic kg/MT-to-quarterly quantity extraction',
+    'Multi-method forecasting core: switch between Growth Formula, Flat Latest, 2-Year Average or 2-Year Max per line, deriving peso revenue estimates from item unit prices',
+    '13 focused views: 2027 Plan, Executive Summary, By Product, By Quarter, Forecast vs. Flat, Analyst Insights, Overview, Top Sales/Customers/Items, Territories, Line Check and Data Import',
+    'Built-in executive delivery: full-screen Presentation Mode (F5) with live on-screen laser pointer (L), PDF review exports, styled Excel exports and zero-IT Inno Setup Windows installer'
+  ],
+  st:['Python','PySide6','SQLite','PDF / Excel Parsers','openpyxl','PyInstaller','Inno Setup']},
+ {id:'cnc',cat:'Operations',ac:'#f59e0b',fresh:1,k:'Credit, collection & field dispatch PWA',n:'CNC Portal',v:'route',
+  d:'Replaces daily Excel messengerial sheets with an Excel route importer, installable GPS-stamped driver PWA and live head-office exception dashboard.',imp:'Route → Stop → Multi-Task → Proof-of-Collection hierarchy with 150 m geofencing.',
+  prob:'Daily credit & collection routes were planned in static Excel sheets with no live visibility into multi-task visits per client, receiving-window cutoffs, collector progress or failed-attempt carryovers.',
+  sol:'A dual-interface Firebase web app & mobile PWA: Head Office imports or plans routes on desktop while collectors execute GPS-verified stops on company phones.',
+  built:[
+    'Dual route loading: drag-and-drop Excel Route Importer (auto-detects headers, fuzzy-matches Business Partners, extracts receiving windows & CR# refs, splits multi-task cells like “Collection / Invoice Countering”) plus searchable Manual Entry with zone & overload clash checks',
+    'Structured Firestore hierarchy: Route → Stop → Multiple Tasks → Payment Instruments with per-task outcomes (Collected / Partial / Not Collected), reason codes, photo proof and automatic next-day carryover',
+    'Installable mobile Driver PWA with Firebase Cloud Messaging (FCM) Web Push dispatch alerts, one-tap Google Maps navigation, GPS check-in/out stamps and 150 m geofence validation',
+    'Live Head-Office Dashboard: KPI strip, driver route board, real-time activity feed and automated exception alerts (unacknowledged route, off-site check-in, closing window risk, 3rd failed attempt)',
+    'Append-only activity audit log, strict driver-only route isolation and active-route-only GPS tracking aligned with Data Privacy Act compliance'
+  ],
+  st:['Next.js App Router','React 19','PWA','Firestore','Cloud Functions','FCM Web Push','SheetJS']},
+ {id:'cis',cat:'Sales & Marketing',ac:'#ea580c',k:'Customer vault & sales engagement',n:'CIS DataVault (S.A.L.E.S)',v:'tiles',
+  d:'Brushed-metal customer intelligence, itineraries, visit logs, opportunities and an in-browser Excel migration engine.',imp:'Zero server to run, custom copper/chrome UX in dark & light themes.',
+  prob:'Customer profiles, field visits and account opportunities lived in scattered Excel sheets — version conflicts, broken formulas and constant “what’s the status?” messages.',
+  sol:'A real-time sales engagement & customer vault: one source of truth for contacts, supplied volumes, potential pipeline, itineraries and executive presentations.',
+  built:[
+    'Collapsible customer profiles with Account Owner attribution, decision-maker/influencer contacts, formulation tracking and live supplied/potential totals',
+    'Integrated field operations: Visit Information Sheets (VIS), itinerary approvals, interactive FullCalendar scheduler and territory concern help board',
+    'Bulk Excel importer — in-browser SheetJS parsing, column mapping, batched writes to avoid throttling',
+    'Whitelist RBAC (sales / manager / admin), executive report generator and full audit logs for logins, imports and edits',
+    'Cost-modelled to run inside Firebase’s free tier with custom brushed-copper and chrome design system'
+  ],
+  st:['Next.js 16 static export','React 19','Firestore','FullCalendar','SheetJS','Firebase Hosting']},
+ {id:'bdms',cat:'Operations',ac:'#fb923c',k:'Multi-module operations hub',n:'BDMS Portal Hub',v:'stepper',
+  d:'Product requests, quotations and purchasing in one owner-aware pipeline.',imp:'Shipped v1.0 → v1.2 with a public changelog.',
+  prob:'Product requests, quotations and purchasing lived in spreadsheets and email threads — nobody knew who currently held the ticket.',
+  sol:'One hub with three modules and a stage-gate pipeline that always shows the current gate owner.',
+  built:['PRF: 7-stage flow — request → marketing approval → technical conforme → R&D formulation → transmittal → customer feedback → closed','OBM: product-quotation lifecycle — create, process, finalise, approve, transmit, monitor','PUR: purchase requests, orders, canvass, letters of commitment and a supplier master list','8-role RBAC behind a Google-auth whitelist; per-project-type lead times that auto-compute R&D target dates','Discussion threads that auto-log stage transitions, central audit log, multi-entity profiles, in-app operations manual with PDF export'],
+  st:['Next.js 16','React 19','Firebase Auth','Firestore']},
+ {id:'ibap',cat:'Sales & Marketing',ac:'#f97316',k:'Field activity & prospect pipeline',n:'IBAP Portal',v:'calendar',
+  d:'Field itineraries → leadership approval → executive scheduler and prospect radar.',imp:'Designed from an executive architecture proposal before any code.',
+  prob:'Retail and institutional field activity was planned in chat threads and spreadsheets; leadership had no live view of who was where, or which prospects were warming up.',
+  sol:'Itinerary → general-manager approval → executive global scheduler, plus a staged prospect pipeline.',
+  built:['Field itineraries route automatically into an approval queue with director notes and one-click approve / revise','Executive global scheduler — calendar matrix by date, region and account cluster','Prospect radar with deal stages: initial pitch → trial sampling → listing terms → closed & active','Distributor, store and institutional records imported from Excel as internal master data — zero external logins by design','Server-side email notification route'],
+  st:['Next.js 16','React 19','Firebase','FullCalendar','SheetJS']},
+ {id:'pur',cat:'Operations',ac:'#f59e0b',k:'Procurement & sample tracking',n:'PUR Sample Monitoring',v:'flow',
+  d:'Requisition-to-lab tracker with automated milestone emails.',imp:'Workflow validated with the purchasing manager before build.',
+  prob:'Sample requests bounced between R&D, purchasing and product managers by chat; couriers, ETAs and trial outcomes were invisible.',
+  sol:'A micro-SaaS where each role sees exactly what it needs — requisition, sourcing, courier, receiving, trial result.',
+  built:['R&D requisition slip with product-manager tagging','Purchasing fulfilment: sourcing, courier + waybill tracking, ETA vs. required date, receiving and lab turnover with receiver and timestamp','Developmental trial outcomes: in testing, approved, on hold, rejected / re-sample','Three automated milestone emails (new request, waybill & ETA, arrival) with the tagged PM in copy','Read-only PM desk — visibility without becoming a bottleneck; executive deck prepared'],
+  st:['React 19','Vite','Firebase','SheetJS']},
+ {id:'csrs',cat:'Operations',ac:'#fb923c',k:'Corporate service requests',n:'CSRS Portal',v:'mind',
+  d:'Request → manager approval → dispatch → driver, with department-scoped visibility.',imp:'Ran in parallel with the legacy process before sign-off.',
+  prob:'Executive transport, deliveries and guest pickups were requested ad hoc — no approval trail, no dispatch visibility.',
+  sol:'A routed pipeline with role-scoped views and a clear audit trail from request to completed trip.',
+  built:['6-role RBAC: employee, manager, HR admin, driver, executive, admin','Managers see only their department; HR and executives see everything','HR assigns vehicle and driver; drivers get a “My trips” start / complete view','Disapprove → edit → resubmit loop with notifications; file attachments via cloud storage'],
+  st:['Next.js App Router','Tailwind','Firebase Auth','Firestore','Cloud Functions']},
+ {id:'mkt',cat:'Sales & Marketing',ac:'#ea580c',k:'Sales performance analytics',n:'Sales Performance Dashboard',v:'bars',
+  d:'Upload the export, get the dashboard — monthly, quarterly, by territory and PM.',imp:'Replaces manual report assembly with a file upload.',
+  prob:'Marketing hand-built monthly and yearly sales reports from raw system exports.',
+  sol:'An analytics dashboard fed directly by the exports they already have.',
+  built:['Overview, PM performance, territory tracker and quarterly views','CSV / Excel ingestion that normalises messy exports before charting','Recharts visualisations with light / dark themes','Firestore rules scoped to named admins — the security boundary is documented'],
+  st:['Next.js 16','TypeScript','Tailwind 4','Recharts','Firestore','Papaparse']},
+ {id:'hub',cat:'Governance',ac:'#cbd5e1',k:'Unified internal launcher',n:'Portal Hub',v:'launcher',
+  d:'One front door for every internal system, with live status lights.',imp:'New hires see the whole ecosystem on day one.',
+  prob:'Staff juggled dozens of bookmarks and couldn’t tell which tools were live, in testing or still in development.',
+  sol:'A config-driven launcher: search, filter by department, see status at a glance.',
+  built:['Searchable, department-filterable app tiles with live / testing / in-development status lights','Config-driven — adding a system is one entry, not a rebuild','Admin modal and per-app info modal','Executive-friendly synopsis written for non-technical stakeholders'],
+  st:['Vite','React 18','TypeScript','Tailwind','Framer Motion']},
+ {id:'sra',cat:'Regulatory',ac:'#ef4444',k:'Regulatory document security',n:'SRA Portal Hub',v:'lock',
+  d:'Secure pass-through dispatch — sensitive files never touch cloud storage.',imp:'Zero persistent storage, verified by an empty bucket in QA.',
+  prob:'Regulatory documents must stay on on-premise servers for IP protection — yet sales, purchasing and R&D constantly need them.',
+  sol:'A secure buffer: request by title, staff upload, a cloud function emails the file from memory and discards it.',
+  built:['Zero-persistent-storage architecture: in-memory attachment via Cloud Functions + SMTP relay','SMTP credentials in Cloud Secret Manager — never in code or env files','Role-based access: requester, staff, supervisor / manager approvals, admin; requesters see only their own tickets','Audit ledger of every fulfilment; written QA checklist incl. lazy-loading and no-storage footprint checks'],
+  st:['Next.js 16','Cloud Functions','Nodemailer','Secret Manager','Firestore']}
+];
+
+const cats=['All','Sales & Marketing','Operations','Governance','Regulatory'];
+
+function mv(t,c){
+ const F='rgba(226,232,240,.06)',L='rgba(148,163,184,.2)';
+ let s='<svg viewBox="0 0 240 110"><rect width="240" height="110" rx="8" fill="#0d111a"/><rect width="240" height="14" fill="rgba(255,255,255,.04)"/><circle cx="8" cy="7" r="2" fill="#ef4444"/><circle cx="15" cy="7" r="2" fill="#f59e0b"/><circle cx="22" cy="7" r="2" fill="#10b981"/>';
+ if(t==='kanban'){
+  [0,1,2,3].forEach(i=>{
+    s+=`<rect x="${10+i*57}" y="22" width="52" height="80" rx="6" fill="${F}" stroke="${i===3?c:'none'}" stroke-opacity=".5"/>`;
+    for(let k=0;k<(i===3?2:(i%3)+1);k++) s+=`<rect x="${14+i*57}" y="${28+k*22}" width="44" height="16" rx="3" fill="${i===3&&k===0?c:'#cbd5e1'}" opacity="${i===3&&k===0?.85:.22+i*.08}"/>`;
+  });
+ }
+ if(t==='flatfc'){
+  [36,44,52,62,68].forEach((h,i)=>s+=`<rect x="${14+i*22}" y="${96-h}" width="15" height="${h}" rx="3" fill="#cbd5e1" opacity="${.45+i*.1}"/>`);
+  [74,80,86].forEach((h,i)=>s+=`<rect x="${128+i*22}" y="${96-h}" width="15" height="${h}" rx="3" fill="${c}" opacity="${.65+i*.12}"/>`);
+  s+=`<line x1="120" y1="22" x2="120" y2="96" stroke="${c}" stroke-dasharray="3 3"/><rect x="196" y="24" width="34" height="14" rx="4" fill="${c}" opacity=".85"/><rect x="196" y="44" width="34" height="12" rx="4" fill="#10b981" opacity=".55"/><rect x="196" y="62" width="34" height="12" rx="4" fill="${F}" stroke="${L}"/>`;
+ }
+ if(t==='route'){
+  s+=`<path d="M24 82 C 62 82, 64 36, 102 42 C 138 48, 146 78, 184 52 C 198 42, 210 38, 220 38" fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+  [[24,82,'#10b981'],[72,48,'#10b981'],[126,56,c],[184,52,c],[220,38,'#cbd5e1']].forEach(([x,y,col])=>{
+    s+=`<circle cx="${x}" cy="${y}" r="7" fill="#0d111a" stroke="${col}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="2.8" fill="${col}"/>`;
+  });
+  s+=`<rect x="14" y="92" width="90" height="8" rx="4" fill="${F}"/><rect x="14" y="92" width="54" height="8" rx="4" fill="${c}"/><rect x="164" y="88" width="64" height="14" rx="4" fill="${F}" stroke="${L}"/>`;
+ }
+ if(t==='stepper'){s+=`<line x1="24" y1="44" x2="216" y2="44" stroke="${L}" stroke-width="3"/><line x1="24" y1="44" x2="140" y2="44" stroke="${c}" stroke-width="3"/>`;for(let i=0;i<7;i++)s+=`<circle cx="${24+i*32}" cy="44" r="6" fill="${i<4?c:'#0d111a'}" stroke="${i<4?c:L}"/>`;
+  [0,1,2].forEach(i=>{s+=`<rect x="${14+i*76}" y="64" width="68" height="34" rx="6" fill="${F}"/><rect x="${21+i*76}" y="72" width="30" height="5" rx="2" fill="${c}" opacity=".75"/>`});}
+ if(t==='calendar'){for(let r=0;r<4;r++)for(let k=0;k<7;k++){const on=(r*7+k)%5===1||(r*7+k)%9===4;s+=`<rect x="${12+k*31}" y="${24+r*20}" width="27" height="16" rx="3" fill="${on?c:F}" opacity="${on?.65:1}"/>`}s+=`<rect x="12" y="102" width="216" height="3" rx="1.5" fill="${L}"/>`}
+ if(t==='flow'){const n=['R&D','PUR','Courier','Receive','Trial'];n.forEach((_,i)=>{s+=`<rect x="${8+i*46}" y="42" width="38" height="26" rx="6" fill="${i<3?c:F}" opacity="${i<3?.68:1}" stroke="${L}"/>`;if(i<4)s+=`<path d="M${46+i*46} 55h8" stroke="${c}" stroke-width="1.6"/>`});s+=`<rect x="14" y="82" width="212" height="6" rx="3" fill="${F}"/><rect x="14" y="82" width="126" height="6" rx="3" fill="${c}"/>`}
+ if(t==='tiles'){[0,1,2].forEach(i=>s+=`<rect x="${12+i*76}" y="24" width="68" height="30" rx="6" fill="${F}"/><rect x="${20+i*76}" y="32" width="26" height="8" rx="2" fill="${c}"/><rect x="${20+i*76}" y="44" width="40" height="4" rx="2" fill="${L}"/>`);[0,1,2,3].forEach(i=>s+=`<rect x="12" y="${62+i*11}" width="216" height="8" rx="2" fill="${i===0?L:F}"/>`)}
+ if(t==='bars'){[40,62,34,74,52,86,48,68].forEach((h,i)=>s+=`<rect x="${14+i*20}" y="${100-h*.9}" width="14" height="${h*.9}" rx="3" fill="${c}" opacity="${i%2?.55:.92}"/>`);s+=`<rect x="190" y="22" width="40" height="22" rx="5" fill="${F}"/>`}
+ if(t==='mind'){const nn=[[120,58],[60,36],[184,38],[56,86],[190,86],[120,98]];nn.slice(1).forEach(p=>s+=`<line x1="120" y1="58" x2="${p[0]}" y2="${p[1]}" stroke="${L}"/>`);nn.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i?7:11}" fill="${i?F:c}" stroke="${c}"/>`)}
+ if(t==='launcher'){for(let r=0;r<2;r++)for(let k=0;k<5;k++){const i=r*5+k;s+=`<rect x="${12+k*45}" y="${28+r*38}" width="38" height="32" rx="8" fill="${F}"/><circle cx="${42+k*45}" cy="${34+r*38}" r="3" fill="${['#10b981','#10b981','#f97316','#fb923c','#10b981'][i%5]}"/><rect x="${20+k*45}" y="${38+r*38}" width="14" height="14" rx="4" fill="${c}" opacity=".68"/>`}}
+ if(t==='lock'){s+=`<rect x="14" y="32" width="46" height="60" rx="6" fill="${F}"/><rect x="180" y="32" width="46" height="60" rx="6" fill="${F}"/><path d="M60 62h36M144 62h36" stroke="${c}" stroke-dasharray="4 3"/><rect x="98" y="46" width="44" height="32" rx="8" fill="#0d111a" stroke="${c}"/><path d="M112 58v-5a8 8 0 0116 0v5" fill="none" stroke="${c}" stroke-width="2"/><rect x="109" y="58" width="22" height="14" rx="3" fill="${c}"/>`}
+ return s+'</svg>';
+}
+
+function render(f){
+ $('#pg').innerHTML=P.map(p=>`<div class="card pc rv ${f==='All'||p.cat===f?'':'hide'}" data-id="${p.id}" style="--ac:${p.ac}"><div class="mv">${mv(p.v,p.ac)}${p.fresh?'<span class="new-pill">NEW</span>':''}</div><div class="pb"><div class="k" style="color:${p.ac}">${p.k}</div><h3>${p.n}</h3><p>${p.d}</p><div class="imp">${p.imp}</div><div class="more">Open case file →</div></div></div>`).join('');
+ watch();setTimeout(()=>$$('.pc').forEach(e=>e.classList.add('in')),30);
+}
+$('#filters').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}">${c}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));render(b.textContent)});
+render('All');
+
+$('#pg').addEventListener('click',e=>{
+ const c=e.target.closest('.pc');if(!c)return;
+ const p=P.find(x=>x.id===c.dataset.id);
+ $('#mbody').style.setProperty('--ac',p.ac);
+ $('#mbody').innerHTML=`<button class="x" aria-label="Close">✕</button><div class="eyebrow" style="color:${p.ac}">${p.k}</div><h3>${p.n}</h3>
+ <div class="two"><div class="box"><h5 style="color:var(--red)">The problem</h5><p>${p.prob}</p></div><div class="box"><h5 style="color:var(--green)">The solution</h5><p>${p.sol}</p></div></div>
+ <h6>What I designed &amp; built</h6><ul>${p.built.map(b=>`<li>${b}</li>`).join('')}</ul>
+ <h6>Stack</h6><div class="chips">${p.st.map(s=>`<span>${s}</span>`).join('')}</div>
+ <h6 style="margin-top:22px">My role</h6><p style="font-size:.87rem;color:var(--mut)">Discovery, product framing, architecture, security model, development, deployment and rollout support — end to end, solo.</p>`;
+ $('#modal').classList.add('open');document.body.style.overflow='hidden';
+});
+const closeM=()=>{$('#modal').classList.remove('open');document.body.style.overflow=''};
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.classList.contains('x'))closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+watch();
+
+/* ---------- Résumé view ---------- */
+const EXP=[
+ {c:'#f97316',org:'Food-Ingredients Manufacturing Company',note:'name available on request',role:'Information & Communication Technology Manager',when:'Oct 2023 — Present',dur:'3 yrs',loc:'Muntinlupa City',now:1,
+  hl:[
+    'Independently architected, developed and deployed 14 production systems and tools (Next.js, React, Go, Python, PySide6, Firebase/Firestore, Cloud Functions, PWA/FCM) digitising Excel- and paper-based workflows across 14 departments — zero external dev vendors.',
+    'Shipped a 14-department Enterprise Kanban & MANCOM Suite (v2.5) with an automated Minutes-of-Meeting parser, recurring personal routines, inline approvals and an executive mind-map; plus an ERP Flat Forecast Analyzer (with Sales AE remark intent classification & F5 presentation mode) and a GPS-geofenced CNC Credit & Collection PWA.',
+    'Designed a zero-persistent-storage document security architecture (Cloud Functions + Secret Manager) for IP-sensitive document dispatch, preserving full audit trails.'
+  ],
+  mo:[
+    'Leads ICT strategy and operations — prioritising initiatives and coordinating evaluation, deployment and management of present and future systems across the organisation.',
+    'Plans, organises and controls ICT and electronic data operations; designs ICT policies and procedures.',
+    'Owns data and network security posture; identifies problem areas and implements strategic technical solutions.',
+    'Handles the annual ICT budget — cost effectiveness, expense analysis and software, licence and infrastructure audits.',
+    'Manages ICT staff — coaching, communication and performance appraisal.'
+  ],
+  tg:['Systems architecture','Go','Python','Next.js','Firebase','PWA / FCM','Security','People management']},
+ {c:'#fb923c',org:'HCL Software',role:'Software Engineer II / Research Scientist',when:'Oct 2022 — Oct 2023',dur:'1 yr 1 mo',loc:'Ortigas Center',
+  hl:['Adapter developer and research scientist for the VoltMX low-code application platform.','Built modern, responsive web applications in a product team, alongside designers, from conception to finished product.'],
+  mo:['Stayed current on developments in web applications and programming languages.'],tg:['VoltMX','Low-code','Web apps']},
+ {c:'#cbd5e1',org:'Union Bank Digital — UBX',role:'Software Developer Engineer',when:'Jul 2021 — Oct 2022',dur:'1 yr 4 mo',loc:'Pasig',
+  hl:['Pioneer Outsystems and Appian low-code developer at UBX; built the Credit Card Maintenance dashboard for Project Blue.','Led project demonstrations to executive clients; translated business requirements into custom Appian solutions with architects and developers.','Owned the Appian Admin Console plus User and Identity Access Management (UAM / IAM).'],
+  mo:['Analysed, designed and developed process models, records, reports, SAIL interfaces, queries, forms, integration and web services.','Designed SQL queries against database tables and views.','Cross-skilled across both Appian and Outsystems platforms.'],tg:['Appian','OutSystems','SQL','IAM']},
+ {c:'#f59e0b',org:'HCL Software',role:'Software Support Specialist',when:'Oct 2018 — May 2021',dur:'2 yr 8 mo',loc:'Quezon City',
+  hl:['Product support specialist for application development and HCL Domino administration; resolved custom application and server issues and managed customer, vendor and developer interaction.'],mo:[],tg:['Domino','Support engineering']},
+ {c:'#10b981',org:'Vertiv Co. (formerly Emerson Network Power)',role:'Software QA & Web Developer — OJT',when:'Nov 2017 — Mar 2018',dur:'5 mo',loc:'Mandaluyong',
+  hl:['On-the-job training in quality assurance, SharePoint and VB development.'],mo:[],tg:['QA','SharePoint','VB']},
+ {c:'#94a3b8',org:'Microsoft Philippines',role:'Microsoft Student Ambassador',when:'Jun 2014 — Jul 2016',dur:'2 yrs',loc:'Philippines',
+  hl:['2017 Microsoft Hackathon Champion — “Hack for a Change”, a 24-hour coding competition.','Ambassador speaker presenting Microsoft development tools to universities (2015); started as Junior Ambassador (2014).'],mo:[],tg:['Hackathon champion','Public speaking']}];
+
+const SK=[
+ ['AI & automation','#f97316',['AI prompt engineering','Agentic development','Antigravity IDE / CLI','Claude Code','LLM API integration (Gemini)','Predictive forecasting','Intent classification','Data pipelines','Google AI Studio','Obsidian']],
+ ['Cloud & backend','#fb923c',['Firebase','Firestore','Cloud Functions','FCM Web Push','Secret Manager','Google Auth','PostgreSQL','TimescaleDB']],
+ ['Engineering','#cbd5e1',['Python','Go','TypeScript','React','Next.js','PySide6','PWA','SQL / MySQL','Appian','OutSystems','HTML5 / CSS3','UI/UX']],
+ ['Leadership & process','#f59e0b',['People management','IT strategic planning','Lean Six Sigma Green Belt','Agile delivery','Budgeting & audits','IT security governance','GitHub']]];
+
+const CT=[
+ ['Process & delivery','#f59e0b',['Lean Six Sigma Green Belt','Lean Six Sigma Yellow Belt','Lean Six Sigma White Belt','Google Project Management','Agile Project Management','Product Management Framework (Trello)']],
+ ['AI & data','#f97316',['Google AI Specialization','Machine Learning Certification']],
+ ['Engineering & platforms','#fb923c',['Appian Developer (deprecated)','Reactive OutSystems Developer','MTA: Software Development','MTA: HTML5 Application Development','MTA: Security Fundamentals']],
+ ['Other','#94a3b8',['DMS: Globodox End-User & Admin','SEO Specialist Certification']]];
+
+const PATH=[['2014','Junior MS Student Ambassador','Microsoft Philippines','#94a3b8'],['2015','Student Ambassador','Speaker to universities','#94a3b8'],['2017','Hackathon Champion','+ QA / web dev OJT','#10b981'],['2018','BSIT graduate','HCL support specialist','#f59e0b'],['2021','Low-code developer','Appian & OutSystems','#cbd5e1'],['2022','Research Scientist','HCL · VoltMX','#fb923c'],['2023','ICT Manager','+ hands-on architect','#f97316']];
+
+$('#skills').innerHTML=SK.map(([t,c,a])=>`<div class="sg"><small style="color:${c}">${t}</small><div class="chips">${a.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$('#certs').innerHTML=CT.map(([t,c,a])=>`<div class="cgb" style="--cc:${c}"><h5 style="color:${c}">${t}</h5><div>${a.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+$('#path').innerHTML=PATH.map(([y,t,s,c],i)=>`<div class="node ${i===6?'now':''}" style="--i:${i};--nc:${c}"><span class="yr">${y}</span><b>${t}</b><span>${s}</span></div>`).join('');
+$('#tl').innerHTML=EXP.map(j=>`<div class="job ${j.now?'now':''}" style="--jc:${j.c}"><div class="jh"><div><h4>${j.role}</h4><div class="org">${j.org}${j.note?` <em>· ${j.note}</em>`:''}</div></div><div class="jd">${j.when}<br><b>${j.dur}</b> · ${j.loc}</div></div>
+ <ul>${j.hl.map(x=>`<li>${x}</li>`).join('')}${j.mo.map(x=>`<li class="mo">${x}</li>`).join('')}</ul>
+ <div class="tg">${j.tg.map(x=>`<span>${x}</span>`).join('')}</div>${j.mo.length?`<button class="tgl">Show ${j.mo.length} more ▾</button>`:''}</div>`).join('');
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('.tgl');if(!b)return;const j=b.closest('.job');j.classList.toggle('open');const n=j.querySelectorAll('li.mo').length;b.textContent=j.classList.contains('open')?'Show less ▴':'Show '+n+' more ▾'});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.3}).observe($('#path'));
+$$('#view-cv [data-n]').forEach(el=>cio.observe(el));
+$$('.cvtoggle button').forEach(b=>b.addEventListener('click',()=>{const pdf=b.dataset.cvm==='pdf';$$('.cvtoggle button').forEach(x=>x.classList.toggle('on',x===b));$('#cvpdf').hidden=!pdf;$('#cvint').hidden=pdf}));
+$('#printCv').addEventListener('click',()=>{$('#cvint').hidden=false;$('#cvpdf').hidden=true;print()});
+$('#copyMail').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('elegadoearlmon@gmail.com')}catch(_){}b.textContent='✓ Copied';setTimeout(()=>b.textContent='✉ Copy email',1800)});
+
+const AISK=[
+ ['🧠','Prompt engineering & AI workflows','Spec-first prompts, context files and agent instructions that keep AI output consistent across fourteen builds.',['Claude','Antigravity','Prompt design'],'#f97316'],
+ ['🤖','Agentic software development','Ship production systems with AI coding agents while I own the architecture, code review and security.',['Antigravity IDE/CLI','Claude Code','VS Code'],'#fb923c'],
+ ['🔌','LLM & NLP workflows','Wired the Gemini API into field tools, built an automated Minutes-of-Meeting parser and a 9-intent Sales AE remark classifier.',['Gemini API','Intent Rules','Python'],'#f59e0b'],
+ ['📈','Predictive analytics & forecasting','Designed multi-method demand-forecast engines — growth formulas, trend dampening, service-level buffers and ERP PDF/Excel ingestion.',['Python','SQLite','Statistics'],'#f97316'],
+ ['🧹','Data pipelines & ingestion','Schema-detecting PDF/Excel/CSV ingestion that cleans data, splits multi-task routes, resolves price conflicts and batch-loads databases.',['SheetJS','openpyxl','PDF Parsers'],'#10b981'],
+ ['🗄️','AI-ready data foundations','Structured, audit-logged, role-governed data models — the clean data layer any AI feature depends on.',['Firestore','PostgreSQL','TimescaleDB'],'#cbd5e1'],
+ ['📓','Knowledge systems','An Obsidian second-brain of architecture notes and decisions that agents and teammates read from — docs as a product.',['Obsidian','Markdown','Mermaid'],'#fb923c'],
+ ['🛡️','AI governance & security','Zero-persistent-storage document handling, secrets in a vault, least-privilege rules and Data Privacy Act route-only geofencing.',['Secret Manager','RBAC','Audit logs'],'#ef4444'],
+ ['🧭','AI product thinking','Frame the problem before choosing the model: stage-gated roadmaps, pilot-before-rollout and executive proposals.',['Roadmapping','PRDs','Stakeholders'],'#f59e0b']];
+$('#aisk').innerHTML=AISK.map(([i,t,d,g,c])=>`<div class="as" style="--ac:${c}"><div class="ic">${i}</div><h5>${t}</h5><p>${d}</p><div class="tg">${g.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+/* ---------- view switching ---------- */
+function setView(v){
+  $('#view-portfolio').hidden=v!=='portfolio';$('#view-cv').hidden=v!=='cv';document.body.dataset.view=v;
+  $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  try{history.replaceState(null,'',v==='cv'?'#cv':'#')}catch(_){}
+  scrollTo(0,0);watch();
+}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$$('nav a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(document.body.dataset.view==='cv'){e.preventDefault();const t=a.getAttribute('href');setView('portfolio');setTimeout(()=>{const el=$(t);el&&el.scrollIntoView({behavior:'smooth'})},60)}}));
+document.body.dataset.view='portfolio';
+if(location.hash==='#cv')setView('cv');
+addEventListener('hashchange',()=>{if(location.hash==='#cv'&&document.body.dataset.view!=='cv')setView('cv')});
+</script>
+</body>
+</html>
