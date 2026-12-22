@@ -1326,7 +1326,7 @@ footer{padding:44px 0 60px;text-align:center;font-size:.75rem;color:var(--dim);f
     <div class="cvtoggle"><button class="on" data-cvm="int">Interactive</button><button data-cvm="pdf">PDF layout</button></div>
 
     <div id="cvpdf" class="card pdfwrap" hidden>
-      <iframe src="Earlmon_Elegado_III_CV_Public.pdf#view=FitH" title="Résumé PDF"></iframe>
+      <iframe data-cv-frame title="Résumé PDF"></iframe>
       <p>Can't see the document? <a href="Earlmon_Elegado_III_CV_Public.pdf" target="_blank" rel="noopener">Open the PDF</a></p>
     </div>
 
@@ -1749,6 +1749,8 @@ const AISK=[
 $('#aisk').innerHTML=AISK.map(([i,t,d,g,c])=>`<div class="as" style="--ac:${c}"><div class="ic">${i}</div><h5>${t}</h5><p>${d}</p><div class="tg">${g.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
 
+
+
 /* ---------- embedded CV PDF ---------- */
 (()=>{
   const CV_FILENAME="Earlmon_Elegado_III_CV_Public.pdf";
@@ -1759,11 +1761,11 @@ $('#aisk').innerHTML=AISK.map(([i,t,d,g,c])=>`<div class="as" style="--ac:${c}">
     for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
     const blob=new Blob([bytes],{type:"application/pdf"});
     const url=URL.createObjectURL(blob);
-    $('a[href*="Earlmon_Elegado_III_CV_Public.pdf"]').forEach(a=>{
+    document.querySelectorAll('a[href*="Earlmon_Elegado_III_CV_Public.pdf"]').forEach(a=>{
       a.href=url;
       if(a.hasAttribute("download")) a.setAttribute("download",CV_FILENAME);
     });
-    const ifr=$("#cvpdf iframe");
+    const ifr=document.querySelector("#cvpdf iframe");
     if(ifr) ifr.src=url+"#view=FitH";
   }catch(e){console.error("CV PDF embed error:",e);}
 })();
